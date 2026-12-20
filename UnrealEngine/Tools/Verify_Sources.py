@@ -42,6 +42,8 @@ def verify_files():
         if digest != actual.hexdigest():
             failed.append("changed  " + relative)
     insist(not failed, "\n".join(failed))
+    insist(len(names) == 134 and len({x.casefold() for x in names}) == len(names),
+           "Expected 134 distinct SHA-256 entries for YunQue Explore 2.0.1")
     insist({"YunQue.uproject", "Tools/Build.py", "README.md"}.issubset(names),
            "Missing project files in checksum list")
     print("SHA-256 matches on", len(names), "files.")
@@ -70,6 +72,8 @@ def library(names):
     for spec in colors.values():
         for attr in ("albedo", "normal", "orm", "rough_tex", "pattern", "texture", "detail"):
             if attr in spec:
+                kind = "Normal" if attr == "normal" else "Mask" if attr in ("orm", "rough_tex", "detail") else "Color"
+                insist(maps[spec[attr]]["kind"] == kind, "Invalid sampler for " + spec[attr])
                 used.add(spec[attr])
     insist(used == set(maps), "Texture reference mismatch")
     for tag, tex in maps.items():
@@ -106,8 +110,10 @@ def motion(names, characters):
     insist(len(clip) == start + 28 * bones * frames, "Motion length")
     by_name = characters["SK_Chizun"]["bones"]
     found = set()
-    for joint, *xyz in struct.iter_unpack("<24sfff", clip[16:start]):
+    for index, (joint, *xyz) in enumerate(struct.iter_unpack("<24sfff", clip[16:start])):
         name = joint.rstrip(b"\x00").decode("ascii")
+        insist(len(name) < 24 and "\x00" not in name, "Invalid joint padding  " + str(index))
+        insist(index > 1 or name == ("Root", "Head")[index], "Unexpected palette order  " + name)
         insist(name in by_name and name not in found, "Joint name  " + name)
         insist(math.dist(xyz, by_name[name]["anchor"]) < .01, "Joint pivot  " + name)
         found.add(name)

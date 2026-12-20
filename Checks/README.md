@@ -6,6 +6,8 @@
 
 | 版本 | 内容 | 下载原件 | 大小 |
 | --- | --- | --- | ---: |
+| [v2.0.1](https://github.com/Kaelisth/YunQue/releases/tag/v2.0.1) | 自由探索修订版 | [YunQue_Explore_UE59_2.0.1.zip](https://github.com/Kaelisth/YunQue/releases/download/v2.0.1/YunQue_Explore_UE59_2.0.1.zip) | 334.92 MiB |
+| [v2.0.1](https://github.com/Kaelisth/YunQue/releases/tag/v2.0.1) | Windows 安装与游玩手册 | [YunQue_UE59_Windows_Guide_2.0.1.pdf](https://github.com/Kaelisth/YunQue/releases/download/v2.0.1/YunQue_UE59_Windows_Guide_2.0.1.pdf) | 2.75 MiB |
 | [v2.0.0](https://github.com/Kaelisth/YunQue/releases/tag/v2.0.0) | 自由探索初版 | [YunQue_Explore_UE59.zip](https://github.com/Kaelisth/YunQue/releases/download/v2.0.0/YunQue_Explore_UE59.zip) | 334.90 MiB |
 | [v1.0.0](https://github.com/Kaelisth/YunQue/releases/tag/v1.0.0) | Blender 工程 | [YunQue.blend](https://github.com/Kaelisth/YunQue/releases/download/v1.0.0/YunQue.blend) | 236.73 MiB |
 | [v1.0.0](https://github.com/Kaelisth/YunQue/releases/tag/v1.0.0) | Blender 制作源包 | [YunQue_Workshop.zip](https://github.com/Kaelisth/YunQue/releases/download/v1.0.0/YunQue_Workshop.zip) | 210.76 MiB |
@@ -22,7 +24,7 @@
 在 Windows 文件资源管理器中打开下载目录，在地址栏输入 `cmd` 并按回车。运行以下命令，其他文件替换双引号里的文件名即可。
 
 ```bat
-certutil -hashfile "YunQue_Explore_UE59.zip" SHA256
+certutil -hashfile "YunQue_Explore_UE59_2.0.1.zip" SHA256
 ```
 
 在 [SHA256SUMS.txt](SHA256SUMS.txt) 中找到同名文件，逐位比较 64 个字符。若不一致，请先核对版本并重新下载原件。每个发布页也附有一个只包含该版本文件的校验清单。

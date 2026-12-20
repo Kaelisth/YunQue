@@ -348,7 +348,19 @@ class Graph:
             self.out(light, "EMISSIVE_COLOR")
 
 
+def compile_checked(material, code):
+    if not isinstance(material, ue.Material):
+        raise RuntimeError(f"Expected a Material at {DST}/Materials/{code}")
+    errors = MEL.recompile_material(material)
+    if errors:
+        raise RuntimeError(code + "   " + " | ".join(str(x) for x in errors))
+    STATE["diagnostics"]["compiled_materials"] += 1
+
+
 def materials(textures):
+    # Verify forces validation even when the package is already present on disk.
+    verify = ue.SystemLibrary.parse_param(ue.SystemLibrary.get_command_line(), "YunQueVerifyMaterials")
+    STATE["diagnostics"]["compiled_materials"] = 0
     root = folder(DST + "/Materials")
     result = {}
     skinned = {slot for d in read("skins").values() for slot in d["slots"]}
@@ -358,6 +370,8 @@ def materials(textures):
     for index, (code, spec) in enumerate(catalog.items(), 1):
         cached = load(root + "/" + code)
         if cached:
+            if verify:
+                compile_checked(cached, code)
             result[code] = cached
             continue
         log(f"Material {index:03d}/{len(catalog)}    {code}")
@@ -376,9 +390,7 @@ def materials(textures):
         if code in nanite:
             props(m, used_with_nanite=True)
         MEL.layout_material_expressions(m)
-        errors = MEL.recompile_material(m)
-        if errors:
-            raise RuntimeError(code + "   " + " | ".join(str(x) for x in errors))
+        compile_checked(m, code)
         save(m)
         result[code] = m
     checkpoint(f"{len(result)} node materials")

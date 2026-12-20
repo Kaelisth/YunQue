@@ -87,13 +87,15 @@ void AYQExplorer::BeginPlay()
     State.Place();
     if (bUseEntranceView) State.FrameEntrance();
     Follow(false);
-    CloudReturn->SetIntensity(4.27f*FMath::Clamp(ReflectedLight,0.f,2.f));
-    JadeReturn->SetIntensity(2.63f*FMath::Clamp(ReflectedLight,0.f,2.f));
+    const float LightGain=FMath::IsFinite(ReflectedLight)?FMath::Clamp(ReflectedLight,0.f,2.f):1.f;
+    CloudReturn->SetIntensity(4.27f*LightGain);
+    JadeReturn->SetIntensity(2.63f*LightGain);
     BounceLight();
     bHasLens=true;
-    bHasCostume=LoadCostume() && Dress();
+    bCostumeBound=LoadCostume();
+    bHasCostume=bCostumeBound && Dress();
     Costume->SetVisibility(bHasCostume);
-    if (!bHasCostume)
+    if (!bCostumeBound)
         UE_LOG(LogYunQue,Error,TEXT("Xuanyi failed the runtime bind check. See the first failed bone or material in the log."));
     for (int32 I=1;I<=8;++I)
     {
@@ -134,6 +136,7 @@ YQ::Controls AYQExplorer::ReadInput(APlayerController& PC)
         Input.right=static_cast<int>(Down(EKeys::D))-static_cast<int>(Down(EKeys::A));
         Input.sprint=Down(EKeys::LeftShift) || Down(EKeys::RightShift);
     }
+    const bool bDown=Down(EKeys::V);
     if (!PC.IsLookInputIgnored())
     {
         // No axis bindings are needed in a new project. Mouse travel is a frame delta.
@@ -143,10 +146,11 @@ YQ::Controls AYQExplorer::ReadInput(APlayerController& PC)
         Input.mouseUp=Up;
         Input.wheel=static_cast<int>(PC.WasInputKeyJustPressed(EKeys::MouseScrollUp))-
                     static_cast<int>(PC.WasInputKeyJustPressed(EKeys::MouseScrollDown));
-        const bool bDown=Down(EKeys::V);
-        Input.toggle=!bHeldV && (PC.WasInputKeyJustPressed(EKeys::V) || bDown);
-        bHeldV=bDown;
+        // The up and down events of a second tap can occur in the
+        // same frame. An explicit press wins over the last sampled state.
+        Input.toggle=PC.WasInputKeyJustPressed(EKeys::V) || (bDown && !bHeldV);
     }
+    bHeldV=bDown;
     return Input;
 }
 
@@ -162,7 +166,7 @@ void AYQExplorer::Follow(bool bSweep)
     FHitResult Hit;
     SetActorLocationAndRotation(Target,Facing,bSweep,&Hit,
         bSweep?ETeleportType::None:ETeleportType::TeleportPhysics);
-    // The analytic boundary sits 8+ cm inside the physical barrier. A blocking hit is a
+    // At least 20 cm separate the capsule surface and physical barrier. A blocking hit is a
     // user-added obstacle. Do not allow the simulated feet or camera to pass through it.
     if (bSweep && (Hit.bBlockingHit || !GetActorLocation().Equals(Target,.05)))
     {
@@ -251,7 +255,8 @@ void AYQExplorer::StepAudio()
     // Level-match the first 300 ms after K-weighting, leaving about two dB
     // of natural variation between consecutive contacts at the same speed.
     constexpr float Trim[8]={.9547f,1.0959f,1.135f,.9852f,.757f,.8772f,.9616f,.9083f};
-    const float Gain=FMath::Clamp(FootstepGain,0.f,2.f)*Trim[I]*static_cast<float>(State.contactWeight*.866);
+    const float StepGain=FMath::IsFinite(FootstepGain)?FMath::Clamp(FootstepGain,0.f,2.f):.85f;
+    const float Gain=StepGain*Trim[I]*static_cast<float>(State.contactWeight*.866);
     const float Pitch=static_cast<float>(.949+.116*State.running+.019*std::sin(Step*2.157));
     UGameplayStatics::PlaySound2D(this,Steps[I].Get(),Gain,Pitch);
 }
@@ -260,9 +265,18 @@ void AYQExplorer::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     APlayerController* PC=Cast<APlayerController>(GetController());
-    if (!bRunProbe && (!PC || !PC->IsLocalPlayerController())) return;
+    YQ::Controls Input;
+    if (bRunProbe)
+    {
+        if (!bInputReady && PC && PC->IsLocalPlayerController()) PrepareInput(*PC);
+        Input=ProbeInput();
+    }
+    else
+    {
+        if (!PC || !PC->IsLocalPlayerController()) return;
+        Input=ReadInput(*PC);
+    }
     Tune();
-    YQ::Controls Input=bRunProbe?ProbeInput():ReadInput(*PC);
     Input.toggle=Input.toggle!=bPendingToggle;
     bPendingToggle=false;
     State.Advance(Input,bRunProbe?1./60.:static_cast<double>(DeltaSeconds));
@@ -270,10 +284,17 @@ void AYQExplorer::Tick(float DeltaSeconds)
     Gaze.Update(State,bRunProbe?1./60.:static_cast<double>(DeltaSeconds));
     BounceLight();
     if (PC) PC->SetControlRotation(GetViewRotation());
-    if (bHasCostume && !Dress())
+    if (bCostumeBound)
     {
-        bHasCostume=false;
-        UE_LOG(LogYunQue,Error,TEXT("Lost the Xuanyi pose buffer."));
+        // Registration or a render-state refresh can temporarily remove
+        // the component's pose buffer. Never leave a frozen visible mesh.
+        const bool bValidPose=Dress();
+        if (bValidPose!=bHasCostume)
+        {
+            bHasCostume=bValidPose;
+            Costume->SetVisibility(bValidPose);
+            if (!bValidPose) UE_LOG(LogYunQue,Error,TEXT("Lost the Xuanyi pose buffer, retrying next tick."));
+        }
     }
     StepAudio();
     if (bRunProbe) Probe();

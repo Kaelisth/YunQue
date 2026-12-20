@@ -47,7 +47,7 @@ def textures():
                     optional(image, "address_x", ue.TextureAddress.TA_CLAMP)
                     optional(image, "address_y", ue.TextureAddress.TA_CLAMP)
             save(image)
-        answer[name] = image
+        answer[name] = identified(image, dst, name, ue.Texture2D)
     checkpoint(f"{len(answer)} texture maps")
     return answer
 
@@ -110,6 +110,9 @@ def meshes(mats):
                     props(config, enabled=True)
                     subsystem.set_nanite_settings(asset, config, True)
             save(asset)
+        else:
+            asset = identified(asset, dst, key, ue.StaticMesh)
+            do_materials(asset, item, mats, reuse=True)
         measure(asset, item)
         answer[key] = asset
         log(f"{key}  {asset.get_num_vertices(0):,} vertices")
@@ -165,7 +168,9 @@ def skins(mats):
             save(asset.get_editor_property("skeleton"))
             save(asset)
         else:
-            verify_rig(identified(asset, dst, key, ue.SkeletalMesh), item)
+            asset = identified(asset, dst, key, ue.SkeletalMesh)
+            verify_rig(asset, item)
+            do_materials(asset, item, mats, reuse=True)
         answer[key] = asset
     checkpoint(f"{len(answer)} skeletal meshes and reference poses")
     return answer
@@ -188,4 +193,3 @@ def sounds():
         answer[key] = asset
     checkpoint(f"{len(answer)} sound waves")
     return answer
-

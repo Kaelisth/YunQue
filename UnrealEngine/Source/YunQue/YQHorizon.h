@@ -29,6 +29,10 @@ public:
     UFUNCTION(BlueprintPure, Category="YunQue|Horizon")
     bool IsGuardianReady() const;
 
+    // In-engine test only. Query the component-space result, including its
+    // root and the end of the 44-link spine, after the pose buffer was filled.
+    bool VerifyGuardianPose() const;
+
     UPROPERTY(EditAnywhere, Config, Category="YunQue|Horizon")
     bool bShowGuardian=true;
 
@@ -98,6 +102,8 @@ private:
     float WindVolume=0.f;
     int32 Chime=0;
     bool bVisibleLast=false;
+    bool bPoseValid=false;
+    bool bTestFlight=false;
     bool OpenClip();
     void Drift(const FVector& Eye,const YQ::V& Position);
     void Soundscape();

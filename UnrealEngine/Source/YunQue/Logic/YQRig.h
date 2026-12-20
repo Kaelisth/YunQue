@@ -116,7 +116,7 @@ struct Pose
         const double sign=side==0?-1.:1.;
         const double p=UnitPhase(w.phase+.5*side);
         f.cycle=p;
-        const double stride=Mix(154.,363.,gait);
+        const double stride=w.Stride();
         const double lateral=w.sideStepSize.x;
         const double uphill=w.soleRoll.x;
         const double shift=Smooth(0.,.417,lateral);
@@ -171,13 +171,16 @@ struct Pose
         // Carry the toe box inside the coping as a sprint comes to a stop. The
         // correction is horizontal and therefore leaves the heel/toe pivot grounded.
         const double radius=Hall::Radial(w.feet);
-        const double railGap=radius-Hall::Rail-17.6;
+        // The sloped bronze footing extends beyond the carved rail. When
+        // the boot clears its 11.9 cm crest, release that extra constraint.
+        const double low=Smooth(22.,11.95,std::min(f.toe,f.heel));
+        const double railGap=radius-Hall::Rail-Mix(17.6,Hall::CopingExtent,low);
         if (railGap<113.)
         {
             const V inward=Hall::Normal(Hall::Chainage(w.feet)).yaw(-w.face);
             const V n=q.conjugate()*inward;
             const double support=(n.x<0.?-20.6*n.x:10.6*n.x)+5.9*std::abs(n.y)+9.3*std::abs(n.z);
-            const double limit=railGap-support-6.2;
+            const double limit=railGap-support-3.7;
             const double out=-f.ankle.dot(inward);
             f.ankle=f.ankle+inward*(out-SoftenMin(out,limit,5.));
         }
@@ -300,7 +303,15 @@ struct Pose
         const double outerSpace=Hall::Radius-483.6-radius;
         const bool byRail=innerSpace<=outerSpace;
         const double gap=byRail?innerSpace:outerSpace;
-        const V inward=Hall::Normal(Hall::Chainage(w.feet)).yaw(-w.face)*(byRail?1.:-1.);
+        const double s=Hall::Chainage(w.feet);
+        const V inward=Hall::Normal(s).yaw(-w.face)*(byRail?1.:-1.);
+        // The arc exceeds 180 degrees. Only test the nearby return, otherwise
+        // the infinite plane of a distant gate could reach back across the ring.
+        const bool start=s<Hall::Start+192.;
+        const bool atGate=start || s>Hall::End-192.;
+        const V endNormal=atGate?Hall::Forward(start?Hall::Start:Hall::End)*(start?1.:-1.):V{};
+        const V along=endNormal.yaw(-w.face);
+        const double endGap=atGate?(w.feet-Hall::Center()).dot(endNormal)-Hall::ReturnExtent:1.e6;
         for (int j=0;j<4;++j)
         {
             const int bone=Stream0+j*6;
@@ -315,21 +326,29 @@ struct Pose
                 const double twist=.317*std::sin(t*2.62-.544*k+j);
                 const int parent=k==0?int(Hips):bone+k-1;
                 Q flow=RotX(side)*RotY(trail)*RotZ(twist);
-                if (gap<136.)
+                if (gap<136. || atGate)
                 {
                     const V pivot=bones[parent].point(Pivot(bone+k));
                     const double link=RibbonLengths[j]/6.;
-                    const double space=gap+pivot.dot(inward);
-                    const V d=flow*(-Z);
-                    const double normalSpeed=d.dot(inward);
-                    const double maxOut=Bound((space-13.2)/(link+13.),-.95,1.19);
-                    const double legal=Bound(-SoftenMin(-normalSpeed,maxOut,.21),-.99999,.99999);
-                    if (legal>normalSpeed)
+                    // Bend at the pivot, never scale the link. Restore the
+                    // downward component after removing outward travel so
+                    // the second wall cannot undo the first in a corner.
+                    auto curve=[&](V normal,double available)
                     {
-                        const V tangent=(d-inward*normalSpeed).unit(-Z);
-                        const V curved=inward*legal+tangent*std::sqrt(1.-legal*legal);
-                        flow=Q::Between(d,curved)*flow;
-                    }
+                        const V d=flow*(-Z);
+                        const double room=available+pivot.dot(normal);
+                        const double rate=d.dot(normal);
+                        const double maxOut=Bound((room-13.2)/(link+13.),-.95,1.22);
+                        const double legal=-SoftenMin(-rate,maxOut,.21);
+                        if (legal>rate+1.e-8)
+                        {
+                            const V horizontal=d.flat()+normal*(legal-rate);
+                            const V bent=(horizontal-Z*std::sqrt(std::max(0.,1.-horizontal.sq()))).unit(-Z);
+                            flow=Q::Between(d,bent)*flow;
+                        }
+                    };
+                    if (gap<136.) curve(inward,gap);
+                    if (atGate) curve(along,endGap);
                 }
                 follow(bone+k,parent,flow);
             }

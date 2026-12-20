@@ -1,7 +1,7 @@
 
 -- Movement --
-Arc -1   6332.399 m, radial drift -0.000031 mm, stopped speed 0.0000
-Arc 1   6332.399 m, radial drift -0.000005 mm, stopped speed 0.0000
+Arc -1   6332.228 m, radial drift -0.000031 mm, stopped speed 0.0000
+Arc 1   6332.228 m, radial drift -0.000005 mm, stopped speed 0.0000
 View  24 Hz    peak step 99.676 cm, diagonal 635.000 cm/s
 View  30 Hz    peak step 80.314 cm, diagonal 635.000 cm/s
 View  60 Hz    peak step 40.333 cm, diagonal 635.000 cm/s
@@ -10,31 +10,40 @@ View 120 Hz    peak step 20.213 cm, diagonal 635.000 cm/s
 View 144 Hz    peak step 16.840 cm, diagonal 635.000 cm/s
 View 165 Hz    peak step 14.703 cm, diagonal 635.000 cm/s
 View 240 Hz    peak step 10.108 cm, diagonal 635.000 cm/s
-Samples 206162    bob <= 0.6592 cm    roll <= 0.1900 degrees
-Lens 0.0000 to 715.6218 cm    pelvis 85.1502 to 95.3100 cm
+Tuning: 15 non-finite settings over 1800 ticks and both clamp limits checked
+Samples 206283    bob <= 0.6592 cm    roll <= 0.1774 degrees
+Lens 0.0000 to 1275.4016 cm    pelvis 85.1505 to 95.3100 cm
 Heel 0.06500 cm   toe 0.06500 cm   largest IK error 0.0000000 cm
 Failed assertions 0
 
 -- Footwork --
 Footwork 96 steady runs, 2560 direction changes or stops, 530560 poses
-Largest rolling slip 1.241 cm, flat slip ratio 0.0911 %, minimum ankle separation 12.215 cm
-Peak ankle speed 12.215 m/s. Failed assertions 0
+Largest rolling slip 1.171 cm, flat slip ratio 0.0200 %, minimum ankle separation 12.060 cm
+Peak ankle speed 12.476 m/s. Failed assertions 0
+
+-- Boundary --
+Boundary 5760 directions and speeds, 2073600 steady frames, 184320 corner frames
+Max rolling slip 1.897 cm, flat slip above 16 cm/s 0.3701 %
+Witness clearance, coping 4.687 cm, radial 9.933 cm, returns 19.736 cm, ankles 12.024 cm
+Failed assertions 0
 
 -- Camera --
-Camera frames 1167120, interior segment samples 10504080, 9 sites, 24-240 Hz
-Max eye delta at 60 Hz / 90 deg/s / 555 cm = 28.599 cm, max arc multiple 1.970
+Framing 555 cm, 386965 of 466560 frames at least half visible. Peak head 0.8004, chest 0.8669 (edge 1)
+Framing 692 cm, 387628 of 466560 frames at least half visible. Peak head 0.8242, chest 0.9239 (edge 1)
+Camera frames 2100240, interior segment samples 18902160, 9 sites, 24-240 Hz
+Max eye delta at 60 Hz / 90 deg/s / 555 cm = 22.283 cm, max arc multiple 1.534
 Min floor clearance 28.9500 cm, peak dolly speed 2518.0 cm/s
 Failed assertions 0
 
 -- Court --
 4623 visible instances, 1730 collision shapes. Worst rail joint 0.000000000 cm.
-Minimum body buffer 8.1205 cm, barrier segment end overlap 12.1270 cm.
-Cloud bank, max offset in the orbit sweep 21.62 m.
+Minimum body buffer 20.1205 cm, barrier segment end overlap 12.1270 cm.
+Cloud bank, max offset in the orbit sweep 21.47 m.
 Guardian 59 bones x 601 samples, max joint height 49.557 m. Calls 3.
-Checks 694086. Failed assertions 0
+Checks 694091. Failed assertions 0
 
 -- Attention --
 Attention 34055 frames. Peak neck yaw 26.47 deg, rise 8.88 deg, response 96.82 deg/s.
 Settled portrait yaw error 0.00000 deg. Failed assertions 0
 
-All five portable suites passed. These checks do not start Unreal Engine.
+All six portable suites passed. These checks do not start Unreal Engine.

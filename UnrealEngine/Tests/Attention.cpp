@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <fstream>
 #include <iterator>
+#include <limits>
 
 namespace
 {
@@ -121,6 +122,13 @@ int main()
         std::fprintf(stderr,"Run from the YunQue directory with Chizun.yqm present.\n");
         return 1;
     }
+    YQ::Walker idle;idle.Place();
+    YQ::Attention gaze;
+    gaze.Notice(idle.feet+YQ::V{25.,-590.,155.});
+    gaze.Update(idle,std::numeric_limits<double>::quiet_NaN());
+    Expect(gaze.supplied && gaze.interest.x==0.,"corrupt clock changed attention");
+    gaze.Update(idle,1./60.);
+    Expect(!gaze.supplied && std::isfinite(gaze.irisSide.x) && gaze.interest.x>0.,"gaze did not recover");
     for(int hz : {24,30,60,90,120,144,165,240})
     {
         Flight(hz,clip); Photograph(hz,-1); Photograph(hz,1); Wall(hz);

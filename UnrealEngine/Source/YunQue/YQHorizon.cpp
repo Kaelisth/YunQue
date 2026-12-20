@@ -10,7 +10,10 @@
 #include "Engine/StaticMesh.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
+#include "HAL/PlatformMisc.h"
+#include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
@@ -91,7 +94,22 @@ bool AYQHorizon::IsHorizonReady() const
 
 bool AYQHorizon::IsGuardianReady() const
 {
-    return !bShowGuardian || (Clip.IsReady() && Joints.IsBound());
+    return !bShowGuardian || (Clip.IsReady() && Joints.IsBound() && bPoseValid);
+}
+
+bool AYQHorizon::VerifyGuardianPose() const
+{
+    if (!bShowGuardian) return true;
+    if (!IsGuardianReady() || !Event.visible || !bVisibleLast || !Guardian->IsVisible()) return false;
+    for (int I=0;I<YQ::CloudSerpent::BoneCount;++I)
+    {
+        const int32 Index=Guardian->GetBoneIndex(FName(UTF8_TO_TCHAR(Clip.joints[I].name)));
+        if (Index==INDEX_NONE) return false;
+        const FVector Expected=Guardian->GetComponentTransform().TransformPosition(
+            YQ::WorldVector(Gesture[I].point(Clip.joints[I].pivot)));
+        if (!Expected.Equals(Guardian->GetBoneTransform(Index).GetTranslation(),1.)) return false;
+    }
+    return true;
 }
 
 bool AYQHorizon::OpenClip()
@@ -141,6 +159,7 @@ void AYQHorizon::Drift(const FVector& Eye,const YQ::V& Position)
 
 void AYQHorizon::Soundscape()
 {
+    SoundscapeGain=FMath::IsFinite(SoundscapeGain)?FMath::Clamp(SoundscapeGain,0.f,2.f):.78f;
     if (SoundscapeGain<=0.f) return;
     WindVolume=FMath::Clamp(SoundscapeGain,0.f,2.f)*.701f;
     if (USoundBase* Wind=YQ::Resolve<USoundBase>(TEXT("Sound"),TEXT("SW_Air")))
@@ -172,14 +191,20 @@ void AYQHorizon::MoveGuardian(float DeltaSeconds,const YQ::V& Position)
 {
     if (!bShowGuardian || !Joints.IsBound()) return;
     Event.Update(DeltaSeconds,Position);
-    if (Event.visible)
+    // Resolve delayed registration while the dragon is still below the clouds.
+    // A successful pose write must never make it visible before its cue.
+    if (Event.visible || !bPoseValid)
     {
         if (!Clip.Sample(Event.Seconds(),Gesture) ||
             !Joints.Apply(*Guardian,Gesture.data(),YQ::CloudSerpent::BoneCount))
         {
+            if (bPoseValid) UE_LOG(LogYunQue,Error,TEXT("Chizun lost its pose buffer, retrying next tick."));
             Guardian->SetVisibility(false);
+            bVisibleLast=false;
+            bPoseValid=false;
             return;
         }
+        bPoseValid=true;
         if (Event.surge && SurfSound)
             UGameplayStatics::PlaySoundAtLocation(this,SurfSound.Get(),FVector(-6560.,-5230.,-768.),
                                                   SoundscapeGain*.83f,1.f,0.f,Falloff.Get());
@@ -199,8 +224,14 @@ void AYQHorizon::BeginPlay()
     Super::BeginPlay();
     if (!IsHorizonReady()) AssembleHorizon();
     Courier->SetVisibility(bShowCourier,true);
-    if (bShowGuardian && !OpenClip())
-        UE_LOG(LogYunQue,Error,TEXT("Guardian initialization failed."));
+#if !UE_BUILD_SHIPPING
+    bTestFlight=FParse::Param(FCommandLine::Get(),TEXT("YunQueSelfTest"));
+#endif
+    if (bShowGuardian)
+    {
+        bPoseValid=OpenClip();
+        if (!Joints.IsBound()) UE_LOG(LogYunQue,Error,TEXT("Guardian initialization failed."));
+    }
     if (APawn* Player=UGameplayStatics::GetPlayerPawn(this,0)) AddTickPrerequisiteActor(Player);
     Soundscape();
 }
@@ -214,7 +245,21 @@ void AYQHorizon::EndPlay(const EEndPlayReason::Type EndPlayReason)
 void AYQHorizon::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    Elapsed+=YQ::Bound(DeltaSeconds,0.,.2);
+    // Use the pawn's fixed test clock, even if the host drops frames or
+    // renders faster than the 4.2 s entrance delay. Play uses real time.
+    const float Step=bTestFlight?1.f/60.f:(FMath::IsFinite(DeltaSeconds)?DeltaSeconds:0.f);
+    Elapsed+=YQ::Bound(Step,0.,.2);
+    if (bTestFlight && !GIsEditor && Elapsed>30.)
+    {
+        // Never let a missing or inactive player leave Verify running forever.
+        bTestFlight=false;
+        const FString Result=TEXT("FAIL | No completion after 1800 horizon ticks. Check PlayerStart and YQGameMode.");
+        const FString Report=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("YunQue_Runtime.txt"));
+        FFileHelper::SaveStringToFile(Result,*Report,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+        UE_LOG(LogYunQue,Error,TEXT("%s"),*Result);
+        FPlatformMisc::RequestExitWithStatus(false,1,TEXT("YunQueTestTimeout"));
+        return;
+    }
     APawn* Player=UGameplayStatics::GetPlayerPawn(this,0);
     if (!Player) return;
     const YQ::V P=YQ::LocalVector(Player->GetActorLocation());
@@ -231,7 +276,7 @@ void AYQHorizon::Tick(float DeltaSeconds)
             Air->SetVolumeMultiplier(WindVolume);
         }
     }
-    MoveGuardian(DeltaSeconds,P);
+    MoveGuardian(Step,P);
     if (bShowGuardian && Event.visible && bVisibleLast && Clip.IsReady())
         if (AYQExplorer* Explorer=Cast<AYQExplorer>(Player))
             Explorer->NoticeGuardian(Gesture[1].point(Clip.joints[1].pivot));

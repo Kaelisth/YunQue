@@ -4,11 +4,25 @@
 
 [全部下载与校验](Checks/README.md)　·　[版本记录](CHANGELOG.md)　·　[素材署名](CREDITS.md)
 
-**[下载自由探索工程 v2.0.0](https://github.com/Kaelisth/YunQue/releases/download/v2.0.0/YunQue_Explore_UE59.zip)**　·　[查看源工程](UnrealEngine/)　·　[版本说明](UnrealEngine/README.md)
+**[下载自由探索工程 v2.0.1](https://github.com/Kaelisth/YunQue/releases/download/v2.0.1/YunQue_Explore_UE59_2.0.1.zip)**　·　[查看源工程](UnrealEngine/)　·　[版本说明](UnrealEngine/README.md)
 
 在暮色中沿云海与朱柱间的弧廊前行。往左看是月轮与云海，往右是宫墙和莲花柱座。沿途可以随时停下转动镜头，或切到第一人称观察脚下的石面与衣甲。
 
-初版需要 UE 5.9 与桌面 C++ 工具链。完整解压后，Windows 运行 `Play_Windows.cmd`，Linux 运行 `bash Play_Linux.sh`。移动使用 WASD，按住 Shift 疾跑，鼠标环视，V 键切换第一或第三人称。
+[Windows 新手教程](Docs/Windows.md)　·　[下载图文手册 · 12 页](https://github.com/Kaelisth/YunQue/releases/download/v2.0.1/YunQue_UE59_Windows_Guide_2.0.1.pdf)　·　[源码与离线测试记录](UnrealEngine/Checks/Results.md)
+
+### 第一次进入长廊
+
+1. 安装 Unreal Engine 5.9 和兼容的 Visual Studio C++ 工具链，选项见[安装指南](Docs/Windows.md)。工程包含模型、贴图、声音和构建脚本，首次运行会在本机生成地图。
+2. 将上方 ZIP **完整解压**到新目录，双击 `Verify_Windows.cmd`。若直接克隆仓库，请进入 `UnrealEngine` 文件夹。自测会静音运行并自动退出。
+3. 确认本次 `Saved/YunQue_Runtime.txt` 有 `PASS`、`frames 830`、`failures 0` 和 `queries 2985`，再双击 `Play_Windows.cmd`。编辑关卡请用 `Build_Windows.cmd`。
+
+| 移动 | 疾跑 | 环视 | 切换人称 | 调整第三人称距离 | 退出 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| W A S D | 按住 Shift | 鼠标 | V | 滚轮 | Esc |
+
+默认从第三人称开始。镜头推拉过程中再按一次 V 可以反向切换。活动范围限于栏杆与第一排莲座之间，两侧和两端均有边界。
+
+Linux 用户请见[源工程说明](UnrealEngine/README.md)。在工程目录执行 `bash Verify_Linux.sh`，通过后执行 `bash Play_Linux.sh`。
 
 > [!NOTE]
 > 这里发布的是 C++ 源工程，运行需要本机引擎。仓库包含离线测试记录，UE 5.9 原生编译、引擎内画面与键鼠手感仍待实机验证。封面、静帧和短片来自 Blender 影视版。

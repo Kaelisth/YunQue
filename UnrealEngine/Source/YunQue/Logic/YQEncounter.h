@@ -28,6 +28,7 @@ struct Encounter
     void Update(double seconds, V player)
     {
         surge=call=false;
+        if (!std::isfinite(seconds) || seconds<0. || !player.finite()) return;
         const double s=Hall::Chainage(player);
         if (!visible && (s < -14000. || s>26500.))
         {
@@ -70,6 +71,10 @@ public:
             JointRecord& j=joints[i];
             if (p[0]==0 || p[23]!=0) return false;
             std::memcpy(j.name,p,24);
+            // Flight audio and gaze track palette element 1. A swapped
+            // header could bind perfectly yet put both cues on the tail.
+            if ((i==0 && std::strcmp(j.name,"Root")) || (i==1 && std::strcmp(j.name,"Head"))) return false;
+            for (std::size_t k=std::strlen(j.name)+1;k<24;++k) if (p[k]!=0) return false;
             for (const char* c=j.name;*c;++c)
                 if (*c!='_' && (*c<'a'||*c>'z') && (*c<'A'||*c>'Z') && (*c<'0'||*c>'9')) return false;
             for (int k=0;k<i;++k) if (!std::strcmp(j.name,joints[k].name)) return false;

@@ -101,6 +101,7 @@ private:
     bool bInputReady=false;
     bool bHasLens=false;
     bool bHeldV=false;
+    bool bCostumeBound=false;
     bool bHasCostume=false;
 
     void Tune();
@@ -115,6 +116,7 @@ private:
     // Only reachable with the explicit -YunQueSelfTest flag in non-shipping builds.
     int32 ProbeFrame=0;
     int32 ProbeFailures=0;
+    int32 ProbeRays=0;
     bool bRunProbe=false;
     YQ::Controls ProbeInput() const;
     void Probe();

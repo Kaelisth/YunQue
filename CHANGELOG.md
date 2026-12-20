@@ -1,5 +1,14 @@
 # 版本记录
 
+## v2.0.1 · 自由探索修订版
+
+[发布附件](https://github.com/Kaelisth/YunQue/releases/tag/v2.0.1) · [详细复测记录](UnrealEngine/Checks/Results.md)
+
+- 修正沿栏斜跑时的脚步滑移，改善急转时靴尖和衣带的避让。
+- 调整贴墙环视的取景，改善快速反向切换视角的响应。
+- 增加骨骼数据恢复、材质引用、缓存缺件和测试报告完整性检查。
+- 随附 Windows 图文手册与首次配置指南。原生 UE 5.9 编译和实机游玩仍待验证。
+
 ## v2.0.0 · 自由探索初版
 
 [发布附件](https://github.com/Kaelisth/YunQue/releases/tag/v2.0.0) · [对应源码](https://github.com/Kaelisth/YunQue/tree/v2.0.0/UnrealEngine)

@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <iterator>
 #include <iomanip>
+#include <limits>
 #include <cstdlib>
 #include <string>
 #include <set>
@@ -105,7 +106,7 @@ void Walls(Store& map)
                 Expect(std::abs(outside.x)<=ext.x && std::abs(outside.y)<=ext.y && std::abs(outside.z)<=ext.z,
                        "hole at an air-wall seam");
                 const double spare=sign*feet.x-ext.x-Hall::BodyRadius;
-                Expect(spare>=7.9,"air-wall intrusion into capsule");
+                Expect(spare>=Hall::BodyPad-Hall::BodyRadius-1.1,"air-wall intrusion into capsule");
                 worst=std::min(worst,spare);overlap=std::min(overlap,ext.y-std::abs(outside.y));
                 const auto& floor=Components(map,Section::Ground)[i];
                 V onFloor=(Hall::Place(s,r+sign*.5)-floor.origin).yaw(-floor.yaw);
@@ -123,7 +124,7 @@ void Walls(Store& map)
             const double s=end?Hall::Hi(Hall::BodyPad):Hall::Lo(Hall::BodyPad);
             const V local=(Hall::Place(s,r,96.)-gate.origin).yaw(-gate.yaw);
             const V test=(Hall::Place(end?Hall::Hi(-7.):Hall::Lo(-7.),r,96.)-gate.origin).yaw(-gate.yaw);
-            Expect(std::abs(local.y)>=gate.scale.y*50.+Hall::BodyRadius+8.99,"end stop interference");
+            Expect(std::abs(local.y)>=gate.scale.y*50.+Hall::BodyPad-.01,"end stop interference");
             Expect(std::abs(test.x)<gate.scale.x*50. && std::abs(test.y)<gate.scale.y*50.,"open end");
         }
     }
@@ -138,9 +139,9 @@ void CloudParallax()
     Expect((initial-V{-1712.9999,0.,323.}).len()<.0001,"bank opening alignment");
     for(int i=0;i<=Hall::WallSlices;++i)
     {
-        const double s=Mix(Hall::Lo(48.),Hall::Hi(48.),double(i)/Hall::WallSlices);
+        const double s=Mix(Hall::Lo(Hall::BodyPad),Hall::Hi(Hall::BodyPad),double(i)/Hall::WallSlices);
         const auto centre=BankOrigin(Hall::Place(s,Hall::SpawnR));
-        for(double r:{Hall::Inside+48.,Hall::SpawnR,Hall::Outside-48.})
+        for(double r:{Hall::Inside+Hall::BodyPad,Hall::SpawnR,Hall::Outside-Hall::BodyPad})
         {
             const V feet=Hall::Place(s,r);
             Expect((BankOrigin(feet)-centre).len()<1.e-6,"cloud drift across promenade");
@@ -209,8 +210,21 @@ void Guardian(const std::string& path)
     Expect(data.size()>1000,"no motion data");if(data.size()<1000)return;
     Expect(!clip.Load(data.data(),data.size()-1),"truncated file");
     data[0]^=1u;Expect(!clip.Load(data.data(),data.size()),"bad signature");data[0]^=1u;
+    data[31]=7;Expect(!clip.Load(data.data(),data.size()),"hidden bytes after joint name");data[31]=0;
+    auto exchangeHead=[&data](){std::swap_ranges(data.begin()+16,data.begin()+52,data.begin()+52);};
+    exchangeHead();
+    Expect(!clip.Load(data.data(),data.size()),"wrong audio or gaze joint");exchangeHead();
+    auto corrupted=data;
+    std::fill(corrupted.end()-16,corrupted.end(),0u);
+    Expect(!clip.Load(corrupted.data(),corrupted.size()) && !clip.IsReady(),"zero rotation in last key");
     Expect(clip.Load(data.data(),data.size()),"clip header or samples");
     CloudSerpent::Palette a{},b{};
+    const double invalid=std::numeric_limits<double>::quiet_NaN();
+    Expect(!clip.Sample(invalid,a),"invalid animation time");
+    Encounter test;
+    test.Update(invalid,Hall::Spawn());
+    test.Update(.2,{invalid,0.,0.});
+    Expect(test.local==-Encounter::StartDelay && !test.visible && !test.call && !test.surge,"invalid cue or position");
     double peak=0.,step=0.;
     for(int i=0;i<=4800;++i)
     {

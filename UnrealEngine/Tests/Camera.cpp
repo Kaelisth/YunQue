@@ -77,7 +77,7 @@ void orbit(double s,double r,int hz,int deg,double zoom,double tilt)
     if (hz==60 && std::abs(deg)==90 && zoom==555. && tilt==4.2)
     {
         peakArc=std::max(peakArc,peak);
-        demand(peak<32.,"tangential step exceeds 32 cm");
+        demand(peak<24.,"tangential step exceeds 24 cm");
     }
 }
 
@@ -142,6 +142,57 @@ void portrait()
         }
     }
 }
+// Off-axis compression can leave a mathematically legal eye looking
+// past the character. Project two upper-body anchors into a 16:9 frustum.
+double ScreenExtent(const Lens& view,V point)
+{
+    const V p=RotX(view.roll)*(RotY(view.pitch)*(point-view.eye).yaw(-view.yaw));
+    const double halfWidth=p.x*std::tan(.5*view.fov*Radians);
+    return halfWidth>1.e-4?std::max(std::abs(p.y),std::abs(p.z)*16./9.)/halfWidth:1.e6;
+}
+void composition()
+{
+    for(double zoom : {555.,692.})
+    {
+        unsigned frames=0,visible=0;
+        double head=0.,chest=0.;
+        for(int site=0;site<9;++site)
+        for(int tilt=-78;tilt<=78;tilt+=6)
+        for(double gap : {0.,62.,138.,239.})
+        for(double turn : {-1.,1.})
+        {
+            Walker w;
+            w.zoomTarget=zoom;
+            w.pitch=w.desiredPitch=tilt*Radians;
+            const double pad=Hall::BodyPad+gap;
+            w.Place(site<3?Hall::SpawnS:site<6?Hall::Lo(pad):Hall::Hi(pad),
+                    site%3==1?Hall::Outside-pad:site%3==0?Hall::Inside+pad:Hall::SpawnR);
+            Controls key;
+            key.mouseRight=turn*1.5/w.tune.lookDegrees;
+            for(int i=-45;i<240;++i)
+            {
+                w.Advance(key,1./60.);
+                if(i<0)continue;
+                validate(w);
+                ++frames;
+                if(w.lens.headOpacity<.5)continue;
+                ++visible;
+                head=std::max(head,ScreenExtent(w.lens,w.feet+Z*169.7));
+                chest=std::max(chest,ScreenExtent(w.lens,w.feet+Z*122.));
+            }
+        }
+        demand(visible>.80*frames,"excessive fading during a third-person orbit");
+        demand(head<.92 && chest<.97,"visible head or chest slipped out of frame");
+        std::printf("Framing %.0f cm, %u of %u frames at least half visible. Peak head %.4f, chest %.4f (edge 1)\n",
+                    zoom,visible,frames,head,chest);
+    }
+    Walker close;
+    close.zoomTarget=126.;
+    close.pitch=close.desiredPitch=45.*Radians;
+    close.Place(Hall::SpawnS,Hall::SpawnR,Pi);
+    demand(close.lens.headOpacity>.999 && close.lens.legOpacity>.999,"ghosting on a low-angle portrait");
+}
+
 void stress()
 {
     for(int hz:{24,30,60,90,120,144,165,240})
@@ -179,7 +230,7 @@ int main()
                 for(double tilt:{-78.,4.2,78.}) change(s,r,hz,heading,tilt);
         }
     }
-    portrait(); stress();
+    portrait(); composition(); stress();
     std::printf("Camera frames %llu, interior segment samples %llu, 9 sites, 24-240 Hz\n",samples,segments);
     std::printf("Max eye delta at 60 Hz / 90 deg/s / 555 cm = %.3f cm, max arc multiple %.3f\n",peakArc,peakQuotient);
     std::printf("Min floor clearance %.4f cm, peak dolly speed %.1f cm/s\n",lowEye,peakJump);

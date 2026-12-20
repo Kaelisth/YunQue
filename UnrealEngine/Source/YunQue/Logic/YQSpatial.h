@@ -150,7 +150,11 @@ struct Hall
     static constexpr double Outside=Radius-515.; // 31.4 cm before the nearest lotus plinth
     static constexpr double Gate=70.;             // short transverse bronze finials at both ends
     static constexpr double BodyRadius=39.;
-    static constexpr double BodyPad=BodyRadius+9.;
+    // The support volume has to cover a swinging gauntlet as well as
+    // the collision capsule. Stone-to-stone width and the lens path are unchanged.
+    static constexpr double BodyPad=BodyRadius+21.;
+    static constexpr double CopingExtent=44.1;
+    static constexpr double ReturnExtent=45.8;
     static constexpr double CameraPad=14.;
     static constexpr double SpawnS=1276.5;
     static constexpr double SpawnR=Radius-1804.;
@@ -193,7 +197,13 @@ struct Hall
             const double overrun=speed-space/full;
             if (overrun<=0. || speed<=1.e-6) return;
             const double physical=std::max(space/speed,0.);
-            reach=std::min(reach,Mix(full,physical,Smooth(0.,.71,overrun)));
+            const double width=Mix(.905,.79,Smooth(.22,.66,-dir.z));
+            const double choice=Mix(full,physical,Smooth(0.,width,overrun));
+            // Blend the two active limits at a corner. Only soften when
+            // both walls obstruct the uncompressed view.
+            const double soft=std::min(.16*full,.61*std::min(choice,reach))*
+                              Smooth(0.,.19*full,full-std::max(choice,reach));
+            reach=soft>.001?SoftenMin(reach,choice,soft):std::min(reach,choice);
         };
         consider(r-Inside-pad,-dir.dot(n));
         consider(Outside-pad-r,dir.dot(n));

@@ -49,11 +49,13 @@ bool FYQDeformer::Bind(UPoseableMeshComponent& Component,USkeletalMesh& Source,
     Component.SetSkinnedAssetAndUpdate(&Source,true);
     Component.bComponentUseFixedSkelBounds=true;
     Component.SetComponentTickEnabled(false);
+    // The binding is independent of transient component storage. A newly
+    // registered component can allocate its local pose on a later tick.
+    // Apply() checks both registration and capacity before every write.
     if (Component.BoneSpaceTransforms.Num()<Num)
     {
-        UE_LOG(LogYunQue,Error,TEXT("No deformation buffer for %s. Registered = %d"),
+        UE_LOG(LogYunQue,Warning,TEXT("Awaiting the pose buffer for %s. Registered = %d"),
                *Source.GetName(),Component.IsRegistered()?1:0);
-        return false;
     }
     NumDrivers=Names.Num();
     UE_LOG(LogYunQue,Display,TEXT("%s ready, %d drivers, maximum bind error %.5f cm"),

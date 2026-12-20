@@ -122,6 +122,15 @@ def inspect_level():
     court = singular(ue.YQPromenade)
     sky = singular(ue.YQHorizon)
     singular(ue.PlayerStart)
+    world = EDITOR.get_editor_world()
+    if not world:
+        raise RuntimeError("The level editor did not supply a world for " + MAP)
+    mode = world.get_world_settings().get_editor_property("default_game_mode")
+    if mode and mode != ue.YQGameMode and mode != ue.YQGameMode.static_class():
+        raise RuntimeError(
+            "The current GameMode override cannot start the exploration test. "
+            "In L_Promenade select YQGameMode in World Settings and save the level."
+        )
     if not court.is_walkway_ready() or not sky.is_horizon_ready():
         raise RuntimeError(
             "Missing structure, sky or bounds. Check the log, then run Rebuild Walkway "
@@ -166,4 +175,3 @@ def create():
             raise RuntimeError("Unable to save " + MAP)
         checkpoint("Saved L_Promenade")
     STATE["maps"].append(MAP)
-

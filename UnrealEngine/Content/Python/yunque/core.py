@@ -151,14 +151,14 @@ def same_project():
     STATE["engine"] = ue.SystemLibrary.get_engine_version()
 
 
-def do_materials(mesh, model, table):
+def do_materials(mesh, model, table, *, reuse=False):
     # Slot names survive arbitrary section ordering. Some importers strip prefixes or insert namespace IDs.
     slots = model["slots"]
     static = isinstance(mesh, ue.StaticMesh)
     propset = "static_materials" if static else "materials"
     descriptors = mesh.get_editor_property(propset)
     lookup = {clean_id(x).casefold(): x for x in slots}
-    assigned = []
+    assigned, repaired = [], []
     for index, info in enumerate(descriptors):
         choices = []
         for prop in ("imported_material_slot_name", "material_slot_name"):
@@ -180,16 +180,41 @@ def do_materials(mesh, model, table):
             STATE["diagnostics"].setdefault("ordered_slot_fallback", []).append([model["id"], index])
         if not index_key or index_key not in table:
             raise RuntimeError(f"Cannot bind {model['id']} slot {index} ({choices})")
+        assigned.append(index_key)
+        if reuse:
+            live = mesh.get_material(index) if static else info.get_editor_property("material_interface")
+            # Preserve all user assignments. A deleted package can leave a
+            # null reference on a mesh even after that package is recreated.
+            if live:
+                continue
+            repaired.append(index_key)
         if static:
             mesh.set_material(index, table[index_key])
         else:
             props(info, material_interface=table[index_key])
             descriptors[index] = info
-        assigned.append(index_key)
-    if not assigned or set(assigned) != set(slots):
+    if not assigned or set(assigned) != set(slots) or len(assigned) != len(slots):
         raise RuntimeError(f"{model['id']} mismatched sections. Expected {slots}, found {assigned}")
-    if not static:
+    if not static and (not reuse or repaired):
         props(mesh, materials=descriptors)
+    # Read the assigned references back, including cached meshes. For
+    # Xuanyi the names of the three material groups drive camera visibility.
+    current = mesh.get_editor_property(propset)
+    for index, key in enumerate(assigned):
+        value = mesh.get_material(index) if static else current[index].get_editor_property("material_interface")
+        if not value:
+            raise RuntimeError(f"{model['id']} has no material on slot {index} ({key})")
+        if model["id"] == "SK_Xuanyi":
+            part = next((p for p in ("_Head_", "_Torso_", "_Body_") if p in key), None)
+            if not part or part not in value.get_name():
+                raise RuntimeError(f"{model['id']} needs its {part} material group on slot {index} ({key})")
+            params = ue.MaterialEditingLibrary.get_scalar_parameter_names(value)
+            if "visibility" not in {str(p).casefold() for p in params}:
+                raise RuntimeError(f"Missing Visibility parameter on {value.get_path_name()}")
+    if repaired:
+        save(mesh)
+        STATE["diagnostics"].setdefault("restored_empty_slots", {})[model["id"]] = repaired
+        log(f"Restored {len(repaired)} missing material references on {model['id']}")
     STATE["imported"].setdefault(model["id"], {})["slots"] = assigned
 
 
@@ -251,4 +276,3 @@ def identified(asset, directory, name, asset_type):
         if not isinstance(asset, asset_type):
             raise RuntimeError(f"Asset missing after import rename {package}")
     return asset
-

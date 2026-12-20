@@ -19,6 +19,7 @@ struct Attention
     }
     void Update(const Walker& w, double elapsed)
     {
+        if (!std::isfinite(elapsed) || elapsed<0.) return;
         const double dt=Bound(elapsed,0.,.2);
         const V origin=w.feet+Z*167.3+X.yaw(w.face)*10.2;
         const double third=Smooth(.68,.08,w.Blend());

@@ -5,6 +5,7 @@
 #include <random>
 #include <string>
 #include <set>
+#include <limits>
 using namespace YQ;
 
 namespace
@@ -68,7 +69,7 @@ void AxisCases()
     for (int direction : {-1,1})
     {
         Walker w;
-        w.Place(direction>0?Hall::Lo(55.):Hall::Hi(55.),Hall::SpawnR);
+        w.Place(direction>0?Hall::Lo(Hall::BodyPad):Hall::Hi(Hall::BodyPad),Hall::SpawnR);
         Controls c; c.forward=direction; c.sprint=true;
         for (int j=0;j<31800;++j) {w.Advance(c,1./30.);Validate(w,j%11==0);}
         const double s=Hall::Chainage(w.feet);
@@ -143,6 +144,66 @@ void LensCases()
         Expect((w.lens.eye-prev).len()<27.,"discontinuous rapid V reversal");
     }
     Expect(w.first && w.lens.arm<.02,"V parity");
+    // The first event can arrive before the first positive time sample.
+    Walker z; z.Place(); z.FrameEntrance();
+    const Lens opening=z.lens;
+    Controls tap; tap.toggle=true;
+    z.Advance(tap,0.);
+    Expect(z.first && z.Blend()==0. && !z.openingHeld && z.openingFree,"missed V before first tick");
+    for(int i=0;i<120;++i)
+    {
+        z.Advance({},1./60.);
+        Validate(z);
+        Expect(std::abs(Wrap(z.lens.yaw-opening.yaw))<1.e-6 &&
+               std::abs(z.lens.pitch-opening.pitch)<1.e-6,"view moved after initial V");
+    }
+    Expect(z.initial==0. && z.lens.arm<.005,"opening held during V");
+    z.Advance(tap,0.);
+    for(int i=0;i<90;++i)z.Advance({},1./60.);
+    Expect(!z.first && std::abs(z.lens.arm-555.)<.005,"returned to stale opening shot");
+    const double invalid=std::numeric_limits<double>::quiet_NaN();
+    const Controls broken{invalid,-invalid,invalid,invalid,invalid,false,false};
+    z.Advance(broken,1./60.);
+    z.Advance(tap,invalid);
+    Validate(z);
+    Expect(!z.first && z.speed==0. && z.zoomTarget==555.,"invalid input affected solver");
+}
+void TuningCases()
+{
+    constexpr Tuning defaults{};
+    const double infinity=std::numeric_limits<double>::infinity();
+    for (double bad:{std::numeric_limits<double>::quiet_NaN(),infinity,-infinity})
+    {
+        for (int field=0;field<5;++field)
+        {
+            Walker broken,reference;
+            double* values[]={&broken.tune.lookDegrees,&broken.tune.walkSpeed,&broken.tune.sprintSpeed,
+                              &broken.tune.motion,&broken.tune.viewTravel};
+            *values[field]=bad;
+            broken.Place();broken.FrameEntrance();
+            reference.Place();reference.FrameEntrance();
+            for (int k=0;k<120;++k)
+            {
+                const Controls c{1.,k>55?1.:0.,3.,-2.,0.,k>=30,k==41 || k==72};
+                *values[field]=bad; // mirrors the game reading the setting on each tick
+                broken.Advance(c,1./60.);
+                reference.Advance(c,1./60.);
+                Expect((broken.feet-reference.feet).len()<1.e-6,"invalid parameter moved player");
+                Expect((broken.lens.eye-reference.lens.eye).len()<1.e-6,"invalid parameter moved eye");
+                Expect(std::abs(broken.Blend()-reference.Blend())<1.e-9,"invalid parameter changed dolly");
+            }
+        }
+    }
+    Walker w;
+    w.tune={-8.,0.,1.e9,4.,9.,true};
+    w.Advance({},0.);
+    Expect(w.tune.lookDegrees==.01 && w.tune.walkSpeed==100. && w.tune.sprintSpeed==750. &&
+           w.tune.motion==1.5 && w.tune.viewTravel==.95 && w.tune.reverseY,"setting limits");
+    w.tune={1.e9,550.,-1.,-1.,-2.,defaults.reverseY};
+    w.Advance({},1./60.);
+    Expect(w.tune.lookDegrees==1. && w.tune.walkSpeed==280. && w.tune.sprintSpeed==340. &&
+           w.tune.motion==0. && w.tune.viewTravel==.31 && !w.tune.reverseY,"opposite setting limits");
+    std::printf("Tuning: 15 non-finite settings over 1800 ticks and both clamp limits checked\n");
 }
 void Fuzz()
 {
@@ -157,8 +218,8 @@ void Fuzz()
             if (j%400==0)
             {
                 const int e=static_cast<int>(rng()%4);
-                const double s=e==0?Hall::Lo(48.):e==1?Hall::Hi(48.):Mix(Hall::Start,Hall::End,un(rng));
-                const double r=(rng()%2==0?Hall::Inside+48.:Hall::Outside-48.);
+                const double s=e==0?Hall::Lo(Hall::BodyPad):e==1?Hall::Hi(Hall::BodyPad):Mix(Hall::Start,Hall::End,un(rng));
+                const double r=(rng()%2==0?Hall::Inside+Hall::BodyPad:Hall::Outside-Hall::BodyPad);
                 w.Place(s,r,random1()*Pi);
             }
             if (j%19==0)
@@ -182,7 +243,7 @@ int main()
     std::set<std::string> unique;
     for (const auto* name:Names) if(name)unique.emplace(name);
     Expect(unique.size()==Count,"duplicate bone names");
-    AxisCases();LensCases();Fuzz();
+    AxisCases();LensCases();TuningCases();Fuzz();
     std::printf("Samples %llu    bob <= %.4f cm    roll <= %.4f degrees\n",sampleCount,maxBob,maxRoll);
     std::printf("Lens %.4f to %.4f cm    pelvis %.4f to %.4f cm\n",shortest,longest,lowestHip,highestHip);
     std::printf("Heel %.5f cm   toe %.5f cm   largest IK error %.7f cm\n",lowestHeel,lowestToe,maxJointError);

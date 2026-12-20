@@ -25,5 +25,6 @@
 - [Blender 制作源包](Docs/Workshop-Credits.txt)
 - [UE 镜头工程](Docs/CinematicUE-Credits.txt)
 - [自由探索工程](UnrealEngine/Credits.txt)
+- Windows 手册中的安装界面示意来自 [Epic Games](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/install-unreal-engine?application_version=5.9) 和 [Microsoft Learn](https://learn.microsoft.com/zh-cn/visualstudio/gamedev/unreal/get-started/vs-tools-unreal-install)。
 
 仓库保留原有 MIT 许可证。第三方素材、商标、文档插图和开发工具各自适用其原有许可。请从各自官网安装 Unreal Engine、Visual Studio 和 Blender。

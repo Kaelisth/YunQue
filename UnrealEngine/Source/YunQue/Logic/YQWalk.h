@@ -17,6 +17,22 @@ struct Tuning
     double motion=1.;            // scales only the small view offsets
     double viewTravel=.515;       // time to 99 percent settled
     bool reverseY=false;
+
+    void Sanitize()
+    {
+        // Details-panel ranges do not constrain a manually edited INI.
+        // Never let a single non-finite value poison persistent motion state.
+        const Tuning defaults{};
+        const auto limit=[](double x,double fallback,double lo,double hi)
+        {
+            return std::isfinite(x)?Bound(x,lo,hi):fallback;
+        };
+        lookDegrees=limit(lookDegrees,defaults.lookDegrees,.01,1.);
+        walkSpeed=limit(walkSpeed,defaults.walkSpeed,100.,280.);
+        sprintSpeed=limit(sprintSpeed,defaults.sprintSpeed,340.,750.);
+        motion=limit(motion,defaults.motion,0.,1.5);
+        viewTravel=limit(viewTravel,defaults.viewTravel,.31,.95);
+    }
 };
 struct Lens
 {
@@ -71,6 +87,7 @@ struct Walker
 
     void Place(double s=Hall::SpawnS, double r=Hall::SpawnR, double offset=0.)
     {
+        tune.Sanitize();
         initial=0.;initialPhase=1.;openingHeld=openingFree=false;
         feet=Hall::Project(Hall::Place(s,r));
         desiredYaw=face=yaw=Wrap(Hall::Facing(Hall::Chainage(feet))+offset);
@@ -86,6 +103,7 @@ struct Walker
         // This is a controllable third-person view. The first movement eases in from
         // the original long composition and a manual look takes priority immediately.
         if (first) return;
+        tune.Sanitize();
         initial=1.;initialPhase=0.;openingHeld=true;openingFree=false;
         UpdateLens(0.);
     }
@@ -93,20 +111,21 @@ struct Walker
     static double ClipPitch(double v) {return Bound(v,-78.*Radians,78.*Radians);}
     void Advance(Controls in,double frameSeconds)
     {
-        if (in.toggle) first=!first;
         stepEvents=0;
+        if (!std::isfinite(frameSeconds) || frameSeconds<0.) return;
+        tune.Sanitize();
+        // Keep discrete presses that arrive on a zero-time tick. In particular a
+        // V at the opening is a manual takeover, even if time will advance later.
+        if (in.toggle) first=!first;
+        if (!std::isfinite(in.wheel)) in.wheel=0.;
+        if (!std::isfinite(in.forward)) in.forward=0.;
+        if (!std::isfinite(in.right)) in.right=0.;
+        if (!std::isfinite(in.mouseRight)) in.mouseRight=0.;
+        if (!std::isfinite(in.mouseUp)) in.mouseUp=0.;
         if (!first && in.wheel!=0.) zoomTarget=Bound(zoomTarget-52.*in.wheel,126.,692.);
-        if (!(frameSeconds>0.) || !std::isfinite(frameSeconds)) return;
-        // Consume mouse travel once, not once for every simulation step. Clamp only pathological hitches.
-        const double elapsed=Bound(frameSeconds,1.e-6,.2);
-        const int count=static_cast<int>(std::ceil(elapsed*120.-1.e-10));
-        const double dt=elapsed/count;
-        const double gain=Bound(tune.lookDegrees,.01,1.)*Radians/count;
-        const double dx=std::isfinite(in.mouseRight)?Bound(in.mouseRight,-4096.,4096.)*gain:0.;
-        const double dy=std::isfinite(in.mouseUp)?Bound(in.mouseUp,-4096.,4096.)*gain*(tune.reverseY?-1.:1.):0.;
-        const V axes=V{Bound(in.forward,-1.,1.),Bound(in.right,-1.,1.)};
-        const V wish=axes.sq()>1.?axes.unit(X):axes;
-        const bool aim=in.toggle || std::abs(dx)+std::abs(dy)>1.e-7;
+        const V axes{Bound(in.forward,-1.,1.),Bound(in.right,-1.,1.)};
+        const bool mouse=frameSeconds>0. && std::abs(in.mouseRight)+std::abs(in.mouseUp)>1.e-5;
+        const bool aim=in.toggle || mouse;
         if (initial>0. && !openingFree && aim)
         {
             // Preserve the actual view bearing when the player takes over with the mouse or V.
@@ -114,7 +133,16 @@ struct Walker
             pitch=ClipPitch(pitch+PitchBias*initial);desiredPitch=ClipPitch(desiredPitch+PitchBias*initial);
             openingFree=true;
         }
-        if (aim || axes.sq()>.0001 || in.wheel!=0.) openingHeld=false;
+        if (aim || (frameSeconds>0. && axes.sq()>.0001) || in.wheel!=0.) openingHeld=false;
+        if (frameSeconds==0.) return;
+        // Consume mouse travel once, not once for every simulation step. Clamp only pathological hitches.
+        const double elapsed=Bound(frameSeconds,1.e-6,.2);
+        const int count=static_cast<int>(std::ceil(elapsed*120.-1.e-10));
+        const double dt=elapsed/count;
+        const double gain=tune.lookDegrees*Radians/count;
+        const double dx=Bound(in.mouseRight,-4096.,4096.)*gain;
+        const double dy=Bound(in.mouseUp,-4096.,4096.)*gain*(tune.reverseY?-1.:1.);
+        const V wish=axes.sq()>1.?axes.unit(X):axes;
         for (int sub=0;sub<count;++sub)
         {
             time+=dt;
@@ -129,7 +157,7 @@ struct Walker
                 initialPhase=Sat(initialPhase+dt/1.23);
                 initial=1.-EaseInOut(initialPhase);
             }
-            const double travelTime=Bound(tune.viewTravel,.31,.95)*(1.+.37*initial);
+            const double travelTime=tune.viewTravel*(1.+.37*initial);
             mode.tune(first?1.:0.,10.05/travelTime,dt);
             zoom.tune(zoomTarget,15.,dt);
             Move(wish,in.sprint,dt);
@@ -140,8 +168,8 @@ struct Walker
     {
         const double s0=Hall::Chainage(feet),r0=Hall::Radial(feet);
         const V t=Hall::Forward(s0),n=Hall::Normal(s0);
-        const double walk=Bound(tune.walkSpeed,100.,280.);
-        const double run=Bound(tune.sprintSpeed,340.,750.);
+        const double walk=tune.walkSpeed;
+        const double run=tune.sprintSpeed;
         const V request=axes.yaw(yaw)*(fast?run:walk);
         double vt=request.dot(t),vn=request.dot(n);
         const double margin=Hall::BodyPad;
@@ -183,18 +211,20 @@ struct Walker
         // Keep an orbit on the face until the dolly is near. Finish aligning
         // the shoulders under the lens while the coat is faded out.
         const double turnToView=Smooth(.51,.937,Blend());
-        const double bearing=goal.sq()>100.?std::atan2(goal.y,goal.x):face;
+        const double bearing=goal.sq()>9.?std::atan2(goal.y,goal.x):face;
         // In first person the view is independent of the legs. Turn the hips into
         // a sidestep so that the shoes can pass each other while holding their marks.
         // A backward diagonal is a backward step with the opposite shoulder leading.
         const V wishLocal=velocity.yaw(-yaw).unit(X);
         // Hold the leading shoulder across the sideways sector. Going from
         // S+D to D need not spin a sprinter 110 degrees underneath the camera.
-        if (speed<18.) reverseLead=false;
-        else if (std::abs(wishLocal.x)>.47) reverseLead=wishLocal.x<0.;
+        if (speed<1.) reverseLead=false;
+        else if (std::abs(wishLocal.x)>.305) reverseLead=wishLocal.x<0.;
         const double lead=reverseLead?-1.:1.;
-        const double slipAngle=.781*lead*std::atan2(wishLocal.y,std::abs(wishLocal.x));
-        const double underView=Wrap(yaw+slipAngle*Smooth(10.,90.,speed));
+        // In the overlap of forward and backward motion, preserve the chosen
+        // shoulder. Do not mirror the angle of the near-side hip at 90 degrees.
+        const double slipAngle=.79*lead*std::atan2(wishLocal.y,wishLocal.x*lead);
+        const double underView=Wrap(yaw+slipAngle*Smooth(3.,56.,speed));
         double target=Wrap(bearing+turnToView*Wrap(underView-bearing));
         if (turnToView>.999) target=underView;
         // Ease changes in body spin independently of the mouse. Resolve the tiny
@@ -212,11 +242,13 @@ struct Walker
         shoulder=Mix(shoulder,twist*Smooth(.756,.962,Blend()),Fade(34.,dt));
         turnRate=Mix(turnRate,Bound(turn/dt,-7.,7.),Fade(10.,dt));
         const double gait=Smooth(walk-.01,run-.01,speed);
-        moving=Mix(moving,Smooth(3.,walk*.65,speed),Fade(speed>20.?18.:16.,dt));
+        // A shallow approach to a barrier can leave any speed from rest to
+        // a full sprint. Reduce step length once, not in both drive and direction.
+        const double u=Sat(speed/std::min(176.,walk*.8));
+        moving=Mix(moving,u*(1.5-.5*u*u),Fade(speed>20.?18.:16.,dt));
         running=Mix(running,gait,Fade(14.,dt));
         const V body=velocity.yaw(-face);
-        // Preserve direction for the stride, but take shorter steps below walking speed.
-        const double divisor=std::max(speed,walk*.74);
+        const double divisor=std::max(speed,1.);
         strideX.tune(body.x/divisor,30.,dt);
         strideY.tune(body.y/divisor,30.,dt);
         localX=strideX.x;
@@ -227,21 +259,21 @@ struct Walker
         const V acc=acceleration.yaw(-face);
         along=Mix(along,Bound(acc.x/2070.,-1.,1.),Fade(11.,dt));
         across=Mix(across,Bound(acc.y/2070.,-1.,1.),Fade(11.,dt));
-        const double stride=Stride(speed,walk,run);
+        const double stride=Stride()*std::max(moving,.0001);
         const int before=static_cast<int>(std::floor(phase*2.));
-        phase+=path/stride;
+        phase+=std::min(path/stride,dt*2.32);
         const int after=static_cast<int>(std::floor(phase*2.));
         const int count=after-before;
         phase=UnitPhase(phase);
         landing*=std::exp(-dt*20.);
-        if (count>0 && moving>.18 && speed>37.)
+        if (count>0 && moving>.073 && speed>8.)
         {
             contacts+=count;
             // Phase zero is left heel contact, phase one half is right. A short
             // discarded step at a wall must not swap stereo sides thereafter.
             contactSide=after&1;
             stepEvents+=count;
-            contactWeight=Mix(.48,1.,Smooth(walk*.25,run,speed));
+            contactWeight=Mix(.48,1.,Smooth(walk*.25,run,speed))*Smooth(2.,42.,speed);
             landing=1.;
         }
     }
@@ -252,15 +284,16 @@ struct Walker
         const int selected=(take&6)+contactSide;
         return selected==last?(selected+2)%8:selected;
     }
-    static double Stride(double speedNow,double walk,double sprint)
+    double Stride() const
     {
-        // A stride is two footfalls. Phase advances by actual travelled distance, including wall slides.
-        return Mix(154.,363.,Sat((speedNow-walk)/(sprint-walk)));
+        // Two footfalls. Both the planted foot and the cycle clock use the
+        // filtered gait. Otherwise a tangential wall slide makes the shoe skate.
+        return Mix(154.,363.,Sat(running));
     }
     void UpdateLens(double dt)
     {
         const double mix=Blend(),nearWeight=Smooth(.02,.98,mix);
-        const double amount=Bound(tune.motion,0.,1.5);
+        const double amount=tune.motion;
         const double cycle=Turn*phase;
         const double heave=(-std::cos(2.*cycle-.52)*.475-landing*.079)*moving;
         const double sideStep=std::sin(cycle+.017)*moving;
@@ -289,18 +322,39 @@ struct Walker
         const V eyes=feet+Z*(168.4-ride*3.7+zBob)+right*(sway*.41)
                     + f*(14.6+ride*3.4+lookDown*3.8);
         V pivot=Hall::Project(Mix(shoulders,eyes,nearWeight),Hall::CameraPad+1.6);
-        const double full=Mix(zoom.x+ride*24.,1275.558843951,initial);
+        // Allow the close portrait to keep its horizontal clearance as
+        // the camera dips under a brim. Stop extending before the optical
+        // axis approaches vertical. The floor always wins at steep angles.
+        const double minimum=(114.5+37.*ride)/std::max(.621,std::cos(camPitch));
+        const double manual=zoom.x+ride*24.;
+        const double backup=-SoftenMin(-manual,-minimum,9.);
+        const double full=Mix(Mix(manual,backup,Smooth(8.*Radians,23.*Radians,camPitch)),
+                              1275.558843951,initial);
         const double reach=Hall::PreferredReach(pivot,back,full);
         // Damping is independent of the strict geometric projection below. It is
         // safe to retain velocity through a fast orbit, including a mid-dolly V.
         if (dt<=0.) arm=reach;
         else arm=std::min(full,Mix(arm,reach,Fade(reach<arm?26.:12.,dt)));
         const double travel=arm*(1.-mix);
-        V eye=Hall::SlideEye(pivot+back*travel,32.*Smooth(0.,70.,travel));
+        const V requested=pivot+back*travel;
+        V eye=Hall::SlideEye(requested,std::min(112.,.173*travel)*Smooth(0.,70.,travel));
+        // Projecting the arm at a corner can remove most horizontal travel.
+        // Resolve some of the vertical offset too, otherwise looking down
+        // at a return leaves even the top of the hat below the frame.
+        const double blocked=(eye-requested).dot(f);
+        const double incline=std::sin(camPitch)/std::max(.52,std::cos(camPitch));
+        eye.z+=.65*blocked*Smooth(0.,34.,blocked)*incline;
         // At the ends of the path a compressed arm can be shorter than the
         // shoulder offset. Bring the centre down to eye height without changing aim.
-        const double contact=Smooth(224.,28.,(eye-pivot).len())*Smooth(135.,46.,arm);
-        const double lift=contact*(eyes.z-pivot.z);
+        const double stretched=(eye-pivot).len();
+        const double direct=Smooth(224.,28.,stretched)*Smooth(135.,46.,arm);
+        // When a wall shortens a long view, reframe progressively around
+        // the upper chest. Keep the optical axis, FOV and raw aim unchanged.
+        const double reframe=Smooth(410.,97.,stretched)*Smooth(.028,.495,1.-arm/full)*
+                             Smooth(-52.*Radians,-19.*Radians,camPitch)*Smooth(68.*Radians,34.*Radians,camPitch);
+        const double contact=1.-(1.-direct)*(1.-reframe);
+        const double shoulderLine=eyes.z-7.4*reframe*Smooth(24.,98.,stretched);
+        const double lift=contact*(shoulderLine-pivot.z);
         pivot.z+=lift;
         eye.z=Bound(eye.z+lift,28.95,1875.);
         const double length=(eye-pivot).len();
@@ -319,7 +373,8 @@ struct Walker
         lens.arm=length;
         // Keep the silhouette intact during the dolly. Only restore the first-person
         // sleeves, gauntlets, belt, skirt and boots once the lens is past the collar.
-        const double silhouette=Smooth(54.,147.-41.*portrait,toHat)*Smooth(protect,protect+Mix(45.,30.,portrait),toBody)*
+        const double silhouette=Smooth(54.,147.-41.*portrait+22.*reframe*(1.-portrait),toHat)*
+                                Smooth(protect,protect+Mix(45.,30.,portrait),toBody)*
                                 (1.-Smooth(.78,.965,mix));
         // Do not reveal the sleeves on an upward dolly until the eye has
         // risen past the shoulder plates. Looking down keeps the usual blend.

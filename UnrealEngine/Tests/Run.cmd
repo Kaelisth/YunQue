@@ -5,7 +5,7 @@ if errorlevel 1 exit /b 1
 where cl.exe >nul 2>&1
 if errorlevel 1 goto NeedCL
 if not exist "Saved\Tests" mkdir "Saved\Tests"
-for %%N in (Movement Footwork Camera Court Attention) do (
+for %%N in (Movement Footwork Boundary Camera Court Attention) do (
     echo.
     echo -- %%N --
     cl.exe /nologo /std:c++20 /O2 /EHsc /permissive- /W4 /utf-8 /Fo"Saved\Tests\%%N.obj" /Fe"Saved\Tests\%%N.exe" "Tests\%%N.cpp"
@@ -17,7 +17,7 @@ for %%N in (Movement Footwork Camera Court Attention) do (
     )
     type "Saved\Tests\%%N.txt"
 )
-echo All five portable suites passed. These checks do not start Unreal Engine.
+echo All six portable suites passed. These checks do not start Unreal Engine.
 popd
 exit /b 0
 
