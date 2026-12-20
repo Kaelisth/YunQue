@@ -1,0 +1,43 @@
+云阙    THE CELESTIAL CAUSEWAY
+场景与素材说明    /    ASSETS AND ATTRIBUTION
+
+视觉参考    /    Visual reference
+Kimi K3.1 Pro 公开演示《天宫之战》及委托人提供的截图
+https://www.kimi.ai/blog/kimi-k3-1-pro
+
+本项目依据参考画面的构图、尺度和色彩重新建模。宫殿、地面材质、玄衣客、双龙、云海、相机动画、配乐及音效均为本次制作。交付物中未嵌入参考视频、原声或原作工程。玄衣客使用定制骨架。云层采用程序化光照计算和深度分层，未使用 Cloud Forge 资源包。
+
+月面    /    Moon
+Solar System Scope • 8K Moon
+https://www.solarsystemscope.com/textures/
+https://www.solarsystemscope.com/textures/download/8k_moon.jpg
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+月面贴图经球面映射、旋转、色调和透射率调整。保留原图文件。继续发布包含该月面的画面或工程时，请保留作者、来源与许可链接，并注明调整内容。
+The lunar map is credited to Solar System Scope. The scene reorients the spherical mapping, tints the surface and varies atmospheric transmission. Retain this credit, source, license and change notice when sharing.
+
+表面纹理    /    Surface maps
+Poly Haven  ·  CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Clay Plaster  ·  Amal Kumar
+https://polyhaven.com/a/clay_plaster
+Brown Leather  ·  Rob Tuytel
+https://polyhaven.com/a/brown_leather
+Marble Rock 02  ·  Amal Kumar
+https://polyhaven.com/a/marble_rock_02
+Lacquered Cherry Wood  ·  Jenelle van Heerden / Rico Cilliers
+https://polyhaven.com/a/lacquered_cherry_wood
+Quatrefoil Jacquard Fabric  ·  colormass / Rico Cilliers
+https://polyhaven.com/a/quatrefoil_jacquard_fabric
+
+以上贴图使用 2K 版本，场景着色器进一步调整了颜色、粗糙度、法线强度和比例。
+The selected 2K maps are remapped in the materials for color, finish, normal strength and physical scale.
+
+声音    /    Sound
+《风过云阙》    Wind and Bronze
+22 秒，立体声，48 kHz。铜钟、拨弦、箫、鼓、脚步、风声和龙吟经程序合成。未使用采样库或参考视频音轨。
+Original synthesized music and sound effects. No external recordings.
+

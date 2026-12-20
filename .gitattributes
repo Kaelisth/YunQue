@@ -1,0 +1,13 @@
+# Preserve exact bytes for project SHA-256 checks and Windows command files.
+* -text
+*.jpg binary
+*.png binary
+*.fbx binary
+*.ico binary
+*.wav binary
+*.mp4 binary
+*.yqm binary
+*.pdf binary
+*.zip binary
+*.blend binary
+

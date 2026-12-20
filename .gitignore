@@ -1,0 +1,21 @@
+# Local builds and editor caches. Keep Build/Windows/Application.ico.
+**/Binaries/
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
+**/.vs/
+**/.idea/
+**/__pycache__/
+*.pyc
+*.sln
+*.slnx
+*.suo
+*.VC.db
+*.vcxproj*
+*.opensdf
+*.blend[0-9]*
+.DS_Store
+Thumbs.db
+# The import script generates these packages from the tracked source assets.
+/UnrealEngine/Content/YunQue/
+
