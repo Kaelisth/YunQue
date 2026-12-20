@@ -1,10 +1,17 @@
-# 云阙 ｜ YunQue
+# 云阙 · 踏云 ｜ YunQue
 
 [![落日下的天廊与云海，Blender Cycles 渲染](Media/YunQue_Preview.jpg)](https://github.com/Kaelisth/YunQue/releases/download/v1.0.0/YunQue_01_Causeway_4K.png)
 
-沿朱柱和栏杆之间的弧廊，镜头从玄衣客脚边的倒影移向云海。此版本提供三段镜头、Blender 制作文件与 UE 5.9 镜头工程。UE 编辑器内的导入和渲染有待本机验证。
-
 [全部下载与校验](Checks/README.md)　·　[版本记录](CHANGELOG.md)　·　[素材署名](CREDITS.md)
+
+**[下载自由探索工程 v2.0.0](https://github.com/Kaelisth/YunQue/releases/download/v2.0.0/YunQue_Explore_UE59.zip)**　·　[查看源工程](UnrealEngine/)　·　[版本说明](UnrealEngine/README.md)
+
+在暮色中沿云海与朱柱间的弧廊前行。往左看是月轮与云海，往右是宫墙和莲花柱座。沿途可以随时停下转动镜头，或切到第一人称观察脚下的石面与衣甲。
+
+初版需要 UE 5.9 与桌面 C++ 工具链。完整解压后，Windows 运行 `Play_Windows.cmd`，Linux 运行 `bash Play_Linux.sh`。移动使用 WASD，按住 Shift 疾跑，鼠标环视，V 键切换第一或第三人称。
+
+> [!NOTE]
+> 这里发布的是 C++ 源工程，运行需要本机引擎。仓库包含离线测试记录，UE 5.9 原生编译、引擎内画面与键鼠手感仍待实机验证。封面、静帧和短片来自 Blender 影视版。
 
 ## 镜头与场景
 

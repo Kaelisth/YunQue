@@ -1,0 +1,1115 @@
+{
+  "SK_Xuanyi": {
+    "id": "SK_Xuanyi",
+    "triangles": 368110,
+    "vertices": 202519,
+    "bounds_cm": [
+      [
+        -32.954,
+        -34.79,
+        0.078
+      ],
+      [
+        32.944,
+        34.79,
+        193.0
+      ]
+    ],
+    "slots": [
+      "M_X_Body_HeronWeave",
+      "M_X_Body_Leather",
+      "M_X_Body_ChasedMetal",
+      "M_X_Body_Pigment",
+      "M_X_Head_Wicker",
+      "M_X_Head_RedPine",
+      "M_X_Head_ChasedMetal",
+      "M_X_Head_Pigment",
+      "M_X_Head_HeronWeave",
+      "M_X_Head_Ice_jade",
+      "M_X_Head_Leather",
+      "M_X_Head_Complexion",
+      "M_X_Torso_HeronWeave",
+      "M_X_Torso_ChasedMetal",
+      "M_X_Torso_Leather",
+      "M_X_Torso_Pigment",
+      "M_X_Torso_Ice_jade",
+      "M_X_Head_Cloud_white",
+      "M_X_Head_Pollen",
+      "M_X_Head_Eye_light",
+      "M_X_Body_Ice_jade",
+      "M_X_Body_RedPine"
+    ],
+    "channels": 4,
+    "bones": {
+      "Root": {
+        "anchor": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "parent": ""
+      },
+      "Hips": {
+        "anchor": [
+          0.0,
+          -0.0,
+          96.5
+        ],
+        "parent": "Root"
+      },
+      "Spine": {
+        "anchor": [
+          0.0,
+          -0.0,
+          108.3
+        ],
+        "parent": "Hips"
+      },
+      "Chest": {
+        "anchor": [
+          0.0,
+          -0.0,
+          126.40001
+        ],
+        "parent": "Spine"
+      },
+      "Head": {
+        "anchor": [
+          0.0,
+          -0.0,
+          151.7
+        ],
+        "parent": "Chest"
+      },
+      "Thigh_L": {
+        "anchor": [
+          0.0,
+          -10.1,
+          96.5
+        ],
+        "parent": "Hips"
+      },
+      "Shin_L": {
+        "anchor": [
+          0.0,
+          -10.1,
+          50.6
+        ],
+        "parent": "Thigh_L"
+      },
+      "Foot_L": {
+        "anchor": [
+          0.0,
+          -10.1,
+          8.8
+        ],
+        "parent": "Shin_L"
+      },
+      "Arm_L": {
+        "anchor": [
+          0.0,
+          -20.4,
+          146.09999
+        ],
+        "parent": "Chest"
+      },
+      "Bracer_L": {
+        "anchor": [
+          -1.8,
+          -23.5,
+          117.2
+        ],
+        "parent": "Arm_L"
+      },
+      "Hand_L": {
+        "anchor": [
+          4.5,
+          -25.6,
+          91.7
+        ],
+        "parent": "Bracer_L"
+      },
+      "Skirt_L": {
+        "anchor": [
+          -2.2,
+          -12.5,
+          104.2
+        ],
+        "parent": "Hips"
+      },
+      "Thigh_R": {
+        "anchor": [
+          -0.0,
+          10.1,
+          96.5
+        ],
+        "parent": "Hips"
+      },
+      "Shin_R": {
+        "anchor": [
+          -0.0,
+          10.1,
+          50.6
+        ],
+        "parent": "Thigh_R"
+      },
+      "Foot_R": {
+        "anchor": [
+          -0.0,
+          10.1,
+          8.8
+        ],
+        "parent": "Shin_R"
+      },
+      "Arm_R": {
+        "anchor": [
+          -0.0,
+          20.4,
+          146.09999
+        ],
+        "parent": "Chest"
+      },
+      "Bracer_R": {
+        "anchor": [
+          -1.8,
+          23.5,
+          117.2
+        ],
+        "parent": "Arm_R"
+      },
+      "Hand_R": {
+        "anchor": [
+          4.5,
+          25.6,
+          91.7
+        ],
+        "parent": "Bracer_R"
+      },
+      "Skirt_R": {
+        "anchor": [
+          -2.2,
+          12.5,
+          104.2
+        ],
+        "parent": "Hips"
+      },
+      "Stream_0_0": {
+        "anchor": [
+          -13.4,
+          -6.1,
+          110.1
+        ],
+        "parent": "Hips"
+      },
+      "Stream_0_1": {
+        "anchor": [
+          -13.4,
+          -6.1,
+          96.08333
+        ],
+        "parent": "Stream_0_0"
+      },
+      "Stream_0_2": {
+        "anchor": [
+          -13.4,
+          -6.1,
+          82.06667
+        ],
+        "parent": "Stream_0_1"
+      },
+      "Stream_0_3": {
+        "anchor": [
+          -13.4,
+          -6.1,
+          68.05
+        ],
+        "parent": "Stream_0_2"
+      },
+      "Stream_0_4": {
+        "anchor": [
+          -13.4,
+          -6.1,
+          54.03333
+        ],
+        "parent": "Stream_0_3"
+      },
+      "Stream_0_5": {
+        "anchor": [
+          -13.4,
+          -6.1,
+          40.01667
+        ],
+        "parent": "Stream_0_4"
+      },
+      "Stream_1_0": {
+        "anchor": [
+          -14.2,
+          9.1,
+          110.2
+        ],
+        "parent": "Hips"
+      },
+      "Stream_1_1": {
+        "anchor": [
+          -14.2,
+          9.1,
+          98.96667
+        ],
+        "parent": "Stream_1_0"
+      },
+      "Stream_1_2": {
+        "anchor": [
+          -14.2,
+          9.1,
+          87.73334
+        ],
+        "parent": "Stream_1_1"
+      },
+      "Stream_1_3": {
+        "anchor": [
+          -14.2,
+          9.1,
+          76.5
+        ],
+        "parent": "Stream_1_2"
+      },
+      "Stream_1_4": {
+        "anchor": [
+          -14.2,
+          9.1,
+          65.26667
+        ],
+        "parent": "Stream_1_3"
+      },
+      "Stream_1_5": {
+        "anchor": [
+          -14.2,
+          9.1,
+          54.03333
+        ],
+        "parent": "Stream_1_4"
+      },
+      "Stream_2_0": {
+        "anchor": [
+          -12.6,
+          -7.9,
+          109.4
+        ],
+        "parent": "Hips"
+      },
+      "Stream_2_1": {
+        "anchor": [
+          -12.6,
+          -7.9,
+          99.43333
+        ],
+        "parent": "Stream_2_0"
+      },
+      "Stream_2_2": {
+        "anchor": [
+          -12.6,
+          -7.9,
+          89.46667
+        ],
+        "parent": "Stream_2_1"
+      },
+      "Stream_2_3": {
+        "anchor": [
+          -12.6,
+          -7.9,
+          79.5
+        ],
+        "parent": "Stream_2_2"
+      },
+      "Stream_2_4": {
+        "anchor": [
+          -12.6,
+          -7.9,
+          69.53333
+        ],
+        "parent": "Stream_2_3"
+      },
+      "Stream_2_5": {
+        "anchor": [
+          -12.6,
+          -7.9,
+          59.56667
+        ],
+        "parent": "Stream_2_4"
+      },
+      "Stream_3_0": {
+        "anchor": [
+          -14.0,
+          8.4,
+          109.2
+        ],
+        "parent": "Hips"
+      },
+      "Stream_3_1": {
+        "anchor": [
+          -14.0,
+          8.4,
+          93.58334
+        ],
+        "parent": "Stream_3_0"
+      },
+      "Stream_3_2": {
+        "anchor": [
+          -14.0,
+          8.4,
+          77.96667
+        ],
+        "parent": "Stream_3_1"
+      },
+      "Stream_3_3": {
+        "anchor": [
+          -14.0,
+          8.4,
+          62.35
+        ],
+        "parent": "Stream_3_2"
+      },
+      "Stream_3_4": {
+        "anchor": [
+          -14.0,
+          8.4,
+          46.73333
+        ],
+        "parent": "Stream_3_3"
+      },
+      "Stream_3_5": {
+        "anchor": [
+          -14.0,
+          8.4,
+          31.11667
+        ],
+        "parent": "Stream_3_4"
+      },
+      "Tail_0": {
+        "anchor": [
+          -10.9,
+          -0.0,
+          173.0
+        ],
+        "parent": "Head"
+      },
+      "Tail_1": {
+        "anchor": [
+          -10.9,
+          -0.0,
+          160.0
+        ],
+        "parent": "Tail_0"
+      },
+      "Tail_2": {
+        "anchor": [
+          -10.9,
+          -0.0,
+          147.0
+        ],
+        "parent": "Tail_1"
+      },
+      "Tail_3": {
+        "anchor": [
+          -10.9,
+          -0.0,
+          134.0
+        ],
+        "parent": "Tail_2"
+      },
+      "Lid_L": {
+        "anchor": [
+          8.36,
+          -3.44,
+          169.55
+        ],
+        "parent": "Head"
+      },
+      "Lid_R": {
+        "anchor": [
+          8.36,
+          3.44,
+          169.55
+        ],
+        "parent": "Head"
+      },
+      "Gaze_L": {
+        "anchor": [
+          8.36,
+          -3.44,
+          169.55
+        ],
+        "parent": "Head"
+      },
+      "Gaze_R": {
+        "anchor": [
+          8.36,
+          3.44,
+          169.55
+        ],
+        "parent": "Head"
+      },
+      "Jewel_L": {
+        "anchor": [
+          -8.9,
+          -14.1,
+          98.6
+        ],
+        "parent": "Hips"
+      },
+      "Jewel_R": {
+        "anchor": [
+          -8.9,
+          14.1,
+          98.6
+        ],
+        "parent": "Hips"
+      },
+      "Apron_L": {
+        "anchor": [
+          11.6,
+          -7.1,
+          100.2
+        ],
+        "parent": "Hips"
+      },
+      "Plate_L": {
+        "anchor": [
+          4.8,
+          -14.9,
+          100.2
+        ],
+        "parent": "Hips"
+      },
+      "Train_L": {
+        "anchor": [
+          -11.7,
+          -7.1,
+          100.2
+        ],
+        "parent": "Hips"
+      },
+      "Apron_R": {
+        "anchor": [
+          11.6,
+          7.1,
+          100.2
+        ],
+        "parent": "Hips"
+      },
+      "Plate_R": {
+        "anchor": [
+          4.8,
+          14.9,
+          100.2
+        ],
+        "parent": "Hips"
+      },
+      "Train_R": {
+        "anchor": [
+          -11.7,
+          7.1,
+          100.2
+        ],
+        "parent": "Hips"
+      },
+      "Tassel_0": {
+        "anchor": [
+          -2.8,
+          -17.8,
+          178.5
+        ],
+        "parent": "Head"
+      },
+      "Tassel_1": {
+        "anchor": [
+          -2.8,
+          -17.8,
+          173.5
+        ],
+        "parent": "Tassel_0"
+      },
+      "Tassel_2": {
+        "anchor": [
+          -2.8,
+          -17.8,
+          168.5
+        ],
+        "parent": "Tassel_1"
+      },
+      "Mantle_0": {
+        "anchor": [
+          -13.0,
+          -0.0,
+          149.3
+        ],
+        "parent": "Chest"
+      },
+      "Mantle_1": {
+        "anchor": [
+          -13.0,
+          -0.0,
+          139.3
+        ],
+        "parent": "Mantle_0"
+      },
+      "Mantle_2": {
+        "anchor": [
+          -13.0,
+          -0.0,
+          129.3
+        ],
+        "parent": "Mantle_1"
+      },
+      "Mantle_3": {
+        "anchor": [
+          -13.0,
+          -0.0,
+          119.3
+        ],
+        "parent": "Mantle_2"
+      }
+    },
+    "influences": 3,
+    "negative_cm": [
+      122,
+      94,
+      25
+    ],
+    "positive_cm": [
+      108,
+      94,
+      42
+    ]
+  },
+  "SK_Chizun": {
+    "id": "SK_Chizun",
+    "triangles": 847944,
+    "vertices": 487517,
+    "bounds_cm": [
+      [
+        -2502.666,
+        -1599.435,
+        -1404.276
+      ],
+      [
+        2206.732,
+        21654.023,
+        2237.402
+      ]
+    ],
+    "slots": [
+      "M_C_Old_ivory",
+      "M_C_Lacquered_bronze",
+      "M_C_Porcelain",
+      "M_C_Obsidian_scales",
+      "M_C_Wine_scales",
+      "M_C_Cinnabar_hide",
+      "M_C_Coral",
+      "M_C_Dentine",
+      "M_C_Throat",
+      "M_C_Pharynx",
+      "M_C_Charred_ridges",
+      "M_C_Amber",
+      "M_C_Ruby_scales",
+      "M_C_Incandescence",
+      "M_C_Smoke_amber",
+      "M_C_Dragon_pupil",
+      "M_C_Eye_flare",
+      "M_C_River_gold",
+      "M_C_Silver_roots",
+      "M_C_Ice_white",
+      "M_C_Tongue",
+      "M_C_Garnet",
+      "M_C_Moisture",
+      "M_C_Platinum_mane",
+      "M_C_Ginger_mane"
+    ],
+    "channels": 1,
+    "bones": {
+      "Root": {
+        "anchor": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "parent": ""
+      },
+      "Head": {
+        "anchor": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Jaw": {
+        "anchor": [
+          0.0,
+          87.88499,
+          -247.38
+        ],
+        "parent": "Head"
+      },
+      "Crown": {
+        "anchor": [
+          0.0,
+          35.34,
+          444.07498
+        ],
+        "parent": "Head"
+      },
+      "Beard": {
+        "anchor": [
+          0.0,
+          1264.80005,
+          -445.935
+        ],
+        "parent": "Jaw"
+      },
+      "Feeler_L_0": {
+        "anchor": [
+          -353.39999,
+          1375.005,
+          23.715
+        ],
+        "parent": "Head"
+      },
+      "Feeler_L_1": {
+        "anchor": [
+          -721.67999,
+          1209.93005,
+          -153.45001
+        ],
+        "parent": "Feeler_L_0"
+      },
+      "Feeler_L_2": {
+        "anchor": [
+          -1390.81494,
+          1010.44507,
+          -224.12999
+        ],
+        "parent": "Feeler_L_1"
+      },
+      "Feeler_L_3": {
+        "anchor": [
+          -1990.66504,
+          1264.33508,
+          230.175
+        ],
+        "parent": "Feeler_L_2"
+      },
+      "Feeler_L_4": {
+        "anchor": [
+          -2443.57495,
+          1088.09998,
+          124.155
+        ],
+        "parent": "Feeler_L_3"
+      },
+      "Feeler_R_0": {
+        "anchor": [
+          353.39999,
+          1375.005,
+          23.715
+        ],
+        "parent": "Head"
+      },
+      "Feeler_R_1": {
+        "anchor": [
+          721.67999,
+          1209.93005,
+          -153.45001
+        ],
+        "parent": "Feeler_R_0"
+      },
+      "Feeler_R_2": {
+        "anchor": [
+          1390.81494,
+          1010.44507,
+          -224.12999
+        ],
+        "parent": "Feeler_R_1"
+      },
+      "Feeler_R_3": {
+        "anchor": [
+          1990.66504,
+          1264.33508,
+          230.175
+        ],
+        "parent": "Feeler_R_2"
+      },
+      "Feeler_R_4": {
+        "anchor": [
+          2443.57495,
+          1088.09998,
+          124.155
+        ],
+        "parent": "Feeler_R_3"
+      },
+      "Spine_00": {
+        "anchor": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_01": {
+        "anchor": [
+          0.0,
+          -465.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_02": {
+        "anchor": [
+          0.0,
+          -930.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_03": {
+        "anchor": [
+          0.0,
+          -1395.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_04": {
+        "anchor": [
+          0.0,
+          -1860.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_05": {
+        "anchor": [
+          0.0,
+          -2325.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_06": {
+        "anchor": [
+          0.0,
+          -2790.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_07": {
+        "anchor": [
+          0.0,
+          -3255.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_08": {
+        "anchor": [
+          0.0,
+          -3720.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_09": {
+        "anchor": [
+          0.0,
+          -4185.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_10": {
+        "anchor": [
+          0.0,
+          -4650.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_11": {
+        "anchor": [
+          0.0,
+          -5115.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_12": {
+        "anchor": [
+          0.0,
+          -5580.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_13": {
+        "anchor": [
+          0.0,
+          -6045.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_14": {
+        "anchor": [
+          0.0,
+          -6510.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_15": {
+        "anchor": [
+          0.0,
+          -6975.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_16": {
+        "anchor": [
+          0.0,
+          -7440.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_17": {
+        "anchor": [
+          0.0,
+          -7905.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_18": {
+        "anchor": [
+          0.0,
+          -8370.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_19": {
+        "anchor": [
+          0.0,
+          -8835.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_20": {
+        "anchor": [
+          0.0,
+          -9300.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_21": {
+        "anchor": [
+          0.0,
+          -9765.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_22": {
+        "anchor": [
+          0.0,
+          -10230.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_23": {
+        "anchor": [
+          0.0,
+          -10695.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_24": {
+        "anchor": [
+          0.0,
+          -11160.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_25": {
+        "anchor": [
+          0.0,
+          -11625.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_26": {
+        "anchor": [
+          0.0,
+          -12090.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_27": {
+        "anchor": [
+          0.0,
+          -12555.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_28": {
+        "anchor": [
+          0.0,
+          -13020.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_29": {
+        "anchor": [
+          0.0,
+          -13485.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_30": {
+        "anchor": [
+          0.0,
+          -13950.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_31": {
+        "anchor": [
+          0.0,
+          -14415.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_32": {
+        "anchor": [
+          0.0,
+          -14880.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_33": {
+        "anchor": [
+          0.0,
+          -15345.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_34": {
+        "anchor": [
+          0.0,
+          -15810.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_35": {
+        "anchor": [
+          0.0,
+          -16275.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_36": {
+        "anchor": [
+          0.0,
+          -16740.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_37": {
+        "anchor": [
+          0.0,
+          -17205.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_38": {
+        "anchor": [
+          0.0,
+          -17670.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_39": {
+        "anchor": [
+          0.0,
+          -18135.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_40": {
+        "anchor": [
+          0.0,
+          -18600.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_41": {
+        "anchor": [
+          0.0,
+          -19065.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_42": {
+        "anchor": [
+          0.0,
+          -19530.0,
+          0.0
+        ],
+        "parent": "Root"
+      },
+      "Spine_43": {
+        "anchor": [
+          0.0,
+          -19995.0,
+          0.0
+        ],
+        "parent": "Root"
+      }
+    },
+    "influences": 3,
+    "negative_cm": [
+      14900,
+      1300,
+      22700
+    ],
+    "positive_cm": [
+      800,
+      1600,
+      6400
+    ]
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "SM_AstralInlay": {
+    "id": "SM_AstralInlay",
+    "triangles": 62104,
+    "vertices": 33458,
+    "bounds_cm": [
+      [
+        -112.5,
+        -112.5,
+        -1.19
+      ],
+      [
+        112.5,
+        112.5,
+        0.148
+      ]
+    ],
+    "slots": [
+      "M_Blued_copper",
+      "M_Lake_jade",
+      "M_Verdigris",
+      "M_Dial_leaf",
+      "M_Sun_gold",
+      "M_Aged_gold",
+      "M_Star_fire"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": false
+  },
+  "SM_BronzeReturn": {
+    "id": "SM_BronzeReturn",
+    "triangles": 177032,
+    "vertices": 102664,
+    "bounds_cm": [
+      [
+        -39.95,
+        -36.86,
+        -112.5
+      ],
+      [
+        1820.104,
+        36.86,
+        140.69
+      ]
+    ],
+    "slots": [
+      "M_Finial_stone",
+      "M_Worn_gilt",
+      "M_Blackened_brass",
+      "M_Misty_bronze",
+      "M_Rail_walnut",
+      "M_Old_gilt",
+      "M_Oxidised_trim",
+      "M_Wall_stone"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": true
+  },
+  "SM_Bronze_edging": {
+    "id": "SM_Bronze_edging",
+    "category": "Architecture",
+    "folder": "MIRROR_WALK",
+    "triangles": 640,
+    "vertices": 410,
+    "slots": [
+      "M_Oxidised_trim",
+      "M_Worn_gilt"
+    ],
+    "bounds_cm": [
+      [
+        -2512.803,
+        -8774.059,
+        -3.5
+      ],
+      [
+        -2208.0,
+        8774.059,
+        11.9
+      ]
+    ],
+    "shadows": true,
+    "nanite": false,
+    "channels": 1
+  },
+  "SM_Cast_lotus_rail_0": {
+    "id": "SM_Cast_lotus_rail_0",
+    "category": "Architecture",
+    "folder": "BALUSTRADES",
+    "triangles": 22000,
+    "vertices": 12719,
+    "slots": [
+      "M_Finial_stone",
+      "M_Worn_gilt",
+      "M_Blackened_brass",
+      "M_Misty_bronze",
+      "M_Rail_walnut",
+      "M_Old_gilt",
+      "M_Oxidised_trim"
+    ],
+    "bounds_cm": [
+      [
+        -17.501,
+        -21.05,
+        8.6
+      ],
+      [
+        17.499,
+        214.052,
+        140.69
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Column_vermilion_close": {
+    "id": "SM_Column_vermilion_close",
+    "category": "Architecture",
+    "folder": "VERMILION_COLUMNS",
+    "triangles": 26328,
+    "vertices": 14424,
+    "slots": [
+      "M_Crimson_lacquer",
+      "M_Leaf_gold",
+      "M_Redwood_shadow",
+      "M_Old_gilt",
+      "M_Bronze_gold",
+      "M_Deep_jade"
+    ],
+    "bounds_cm": [
+      [
+        -446.3,
+        -446.3,
+        735.0
+      ],
+      [
+        446.3,
+        446.3,
+        4847.8
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Dou_gong_tier_0": {
+    "id": "SM_Dou_gong_tier_0",
+    "category": "Architecture",
+    "folder": "BRACKETS",
+    "triangles": 7812,
+    "vertices": 6584,
+    "slots": [
+      "M_Smoked_pine",
+      "M_Deep_jade",
+      "M_Old_gilt",
+      "M_Celadon",
+      "M_Bronze_gold",
+      "M_Red_gate",
+      "M_Cinnabar"
+    ],
+    "bounds_cm": [
+      [
+        -1385.55,
+        -858.125,
+        4801.784
+      ],
+      [
+        858.125,
+        858.125,
+        5409.8
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Gate_lattice_0": {
+    "id": "SM_Gate_lattice_0",
+    "category": "Architecture",
+    "folder": "VERMILION_GATES",
+    "triangles": 17556,
+    "vertices": 11672,
+    "slots": [
+      "M_Redwood_shadow",
+      "M_Old_gilt",
+      "M_Screen_red",
+      "M_Deep_jade",
+      "M_Red_gate",
+      "M_Rose_window",
+      "M_Vermilion_rail",
+      "M_Bronze_gold"
+    ],
+    "bounds_cm": [
+      [
+        3155.776,
+        -2267.352,
+        -24.5
+      ],
+      [
+        3393.592,
+        2267.352,
+        5095.5
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_JadePointer": {
+    "id": "SM_JadePointer",
+    "triangles": 1160,
+    "vertices": 662,
+    "bounds_cm": [
+      [
+        77.571,
+        -8.786,
+        0.067
+      ],
+      [
+        101.337,
+        8.786,
+        0.237
+      ]
+    ],
+    "slots": [
+      "M_Dial_leaf",
+      "M_Guiding_emerald",
+      "M_Sun_gold"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": false
+  },
+  "SM_LotusCorner": {
+    "id": "SM_LotusCorner",
+    "triangles": 10092,
+    "vertices": 6232,
+    "bounds_cm": [
+      [
+        -17.5,
+        -17.6,
+        8.6
+      ],
+      [
+        17.5,
+        17.6,
+        141.19
+      ]
+    ],
+    "slots": [
+      "M_Finial_stone",
+      "M_Worn_gilt",
+      "M_Blackened_brass",
+      "M_Misty_bronze",
+      "M_Rail_walnut",
+      "M_Oxidised_trim"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": true
+  },
+  "SM_Luminous_courier_golden_head": {
+    "id": "SM_Luminous_courier_golden_head",
+    "category": "Spirit",
+    "folder": "GOLDEN_COURIER",
+    "triangles": 258622,
+    "vertices": 134941,
+    "slots": [
+      "M_Honey_gold",
+      "M_Evening_brass",
+      "M_Late_sun",
+      "M_Scorched_cedar",
+      "M_Sunlit_silk"
+    ],
+    "bounds_cm": [
+      [
+        -440.883,
+        -294.374,
+        -477.391
+      ],
+      [
+        401.324,
+        234.958,
+        447.541
+      ]
+    ],
+    "shadows": false,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Luminous_courier_sea_of_silk": {
+    "id": "SM_Luminous_courier_sea_of_silk",
+    "category": "Spirit",
+    "folder": "GOLDEN_COURIER",
+    "triangles": 155258,
+    "vertices": 78920,
+    "slots": [
+      "M_Honey_gold",
+      "M_Evening_brass",
+      "M_Late_sun",
+      "M_Scorched_cedar"
+    ],
+    "bounds_cm": [
+      [
+        -832.514,
+        -176.392,
+        -4329.695
+      ],
+      [
+        309.192,
+        2650.802,
+        251.513
+      ]
+    ],
+    "shadows": false,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Luna_maria_highlands": {
+    "id": "SM_Luna_maria_highlands",
+    "category": "Sky",
+    "folder": "FIRMAMENT",
+    "triangles": 147456,
+    "vertices": 74305,
+    "slots": [
+      "M_Lunar_highlands"
+    ],
+    "bounds_cm": [
+      [
+        -157493.391,
+        -157494.484,
+        -157499.75
+      ],
+      [
+        157493.391,
+        157494.484,
+        157499.75
+      ]
+    ],
+    "shadows": false,
+    "nanite": false,
+    "channels": 1
+  },
+  "SM_PaintedGable": {
+    "id": "SM_PaintedGable",
+    "triangles": 86712,
+    "vertices": 55209,
+    "bounds_cm": [
+      [
+        -1373.2,
+        -181.95,
+        -24.5
+      ],
+      [
+        3963.1,
+        181.95,
+        6657.9
+      ]
+    ],
+    "slots": [
+      "M_Smoked_pine",
+      "M_Wall_stone",
+      "M_Oxidised_trim",
+      "M_Worn_gilt",
+      "M_Cinnabar",
+      "M_Misty_bronze",
+      "M_Red_gate",
+      "M_Blackened_brass",
+      "M_Deep_jade",
+      "M_Old_gilt",
+      "M_Celadon",
+      "M_Iron_blue"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": true
+  },
+  "SM_Pavement_black_marble_coursing": {
+    "id": "SM_Pavement_black_marble_coursing",
+    "category": "Architecture",
+    "folder": "MIRROR_WALK",
+    "triangles": 2898,
+    "vertices": 2216,
+    "slots": [
+      "M_Slab_edge",
+      "M_Rain_marble",
+      "M_Wet_joint"
+    ],
+    "bounds_cm": [
+      [
+        -2304.928,
+        -2268.159,
+        -64.0
+      ],
+      [
+        3600.0,
+        2268.159,
+        0.0
+      ]
+    ],
+    "shadows": true,
+    "nanite": false,
+    "channels": 1
+  },
+  "SM_ReturnLight": {
+    "id": "SM_ReturnLight",
+    "triangles": 90596,
+    "vertices": 52556,
+    "bounds_cm": [
+      [
+        -52.558,
+        -45.546,
+        110.638
+      ],
+      [
+        53.264,
+        45.636,
+        390.1
+      ]
+    ],
+    "slots": [
+      "M_Blackened_brass",
+      "M_Worn_gilt",
+      "M_Roof_gilt",
+      "M_Celadon",
+      "M_Old_gilt",
+      "M_Misty_bronze",
+      "M_Waxed_silk",
+      "M_Iron_blue",
+      "M_Cinnabar"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": true
+  },
+  "SM_SanqingBell": {
+    "id": "SM_SanqingBell",
+    "triangles": 30328,
+    "vertices": 16142,
+    "bounds_cm": [
+      [
+        -125.18,
+        -125.345,
+        -291.62
+      ],
+      [
+        125.4,
+        125.345,
+        773.6
+      ]
+    ],
+    "slots": [
+      "M_Misty_bronze",
+      "M_Roof_gilt",
+      "M_Blackened_brass",
+      "M_Worn_gilt",
+      "M_Deep_jade",
+      "M_Smoked_pine",
+      "M_Cinnabar",
+      "M_Celadon"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": true
+  },
+  "SM_Sea_of_clouds": {
+    "id": "SM_Sea_of_clouds",
+    "triangles": 163840,
+    "vertices": 82818,
+    "bounds_cm": [
+      [
+        -170998.141,
+        -170997.781,
+        -10395.137
+      ],
+      [
+        170997.312,
+        170997.484,
+        17874.367
+      ]
+    ],
+    "slots": [
+      "M_Pavilion_of_amber_clouds",
+      "M_Sea_unseen_horizon"
+    ],
+    "channels": 1,
+    "category": "Sky",
+    "shadows": false,
+    "folder": "Sky",
+    "nanite": false
+  },
+  "SM_Sky_drum_carved": {
+    "id": "SM_Sky_drum_carved",
+    "category": "Architecture",
+    "folder": "MIRROR_WALK",
+    "triangles": 1200,
+    "vertices": 836,
+    "slots": [
+      "M_Wall_stone",
+      "M_Old_gilt",
+      "M_Wall_carving"
+    ],
+    "bounds_cm": [
+      [
+        -2321.927,
+        -2195.72,
+        -26200.0
+      ],
+      [
+        -2104.0,
+        2195.72,
+        -3.0
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Sky_vault": {
+    "id": "SM_Sky_vault",
+    "triangles": 245760,
+    "vertices": 123906,
+    "bounds_cm": [
+      [
+        -1484990.625,
+        -1484987.5,
+        -1485000.0
+      ],
+      [
+        1484983.5,
+        1484984.875,
+        1485000.0
+      ]
+    ],
+    "slots": [
+      "M_Upper_air",
+      "M_Dusk_unseen_horizon"
+    ],
+    "channels": 1,
+    "category": "Sky",
+    "shadows": false,
+    "folder": "Sky",
+    "nanite": false
+  },
+  "SM_Sumeru_white_lotus_close": {
+    "id": "SM_Sumeru_white_lotus_close",
+    "category": "Architecture",
+    "folder": "LOTUS_PLINTHS",
+    "triangles": 265536,
+    "vertices": 142392,
+    "slots": [
+      "M_Cloud_pale",
+      "M_Old_gilt",
+      "M_Carved_white_jade",
+      "M_Worn_gilt",
+      "M_Bronze_gold",
+      "M_Leaf_gold"
+    ],
+    "bounds_cm": [
+      [
+        -481.412,
+        -483.536,
+        -5.0
+      ],
+      [
+        481.412,
+        483.536,
+        775.0
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Sweep_clay_gilt_0": {
+    "id": "SM_Sweep_clay_gilt_0",
+    "category": "Architecture",
+    "folder": "SWEEP",
+    "triangles": 173972,
+    "vertices": 113005,
+    "slots": [
+      "M_Black_tile",
+      "M_Smoked_pine",
+      "M_Roof_gilt",
+      "M_Cinnabar",
+      "M_Deep_jade",
+      "M_Eaves_black",
+      "M_Green_tile",
+      "M_Iron_blue",
+      "M_Old_gilt",
+      "M_Red_gate"
+    ],
+    "bounds_cm": [
+      [
+        -1416.834,
+        -2272.604,
+        4650.0
+      ],
+      [
+        3950.0,
+        2334.518,
+        6514.5
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_Watchtower_three_roofs_0": {
+    "id": "SM_Watchtower_three_roofs_0",
+    "category": "Architecture",
+    "folder": "THIRTY_SIX_BAYS",
+    "triangles": 153472,
+    "vertices": 102648,
+    "slots": [
+      "M_Red_gate",
+      "M_Eaves_black",
+      "M_Roof_gilt",
+      "M_Cinnabar",
+      "M_Tower_silk",
+      "M_Deep_jade",
+      "M_Black_tile",
+      "M_Old_gilt",
+      "M_Smoked_pine",
+      "M_Roof_bells",
+      "M_Green_tile"
+    ],
+    "bounds_cm": [
+      [
+        -3554.8,
+        -3554.8,
+        5579.7
+      ],
+      [
+        3554.8,
+        3554.8,
+        13390.7
+      ]
+    ],
+    "shadows": true,
+    "nanite": true,
+    "channels": 1
+  },
+  "SM_WindHouse": {
+    "id": "SM_WindHouse",
+    "triangles": 57736,
+    "vertices": 38136,
+    "bounds_cm": [
+      [
+        -1517.9,
+        -1381.289,
+        5485.5
+      ],
+      [
+        1517.9,
+        1381.289,
+        9387.326
+      ]
+    ],
+    "slots": [
+      "M_Red_gate",
+      "M_Eaves_black",
+      "M_Roof_gilt",
+      "M_Cinnabar",
+      "M_Tower_silk",
+      "M_Black_tile",
+      "M_Old_gilt",
+      "M_Smoked_pine",
+      "M_Deep_jade",
+      "M_Roof_bells",
+      "M_Blackened_brass",
+      "M_Misty_bronze"
+    ],
+    "channels": 1,
+    "category": "Architecture",
+    "shadows": true,
+    "folder": "Architecture",
+    "nanite": true
+  },
+  "SM_Wreath_lunar_veils": {
+    "id": "SM_Wreath_lunar_veils",
+    "category": "Sky",
+    "folder": "FIRMAMENT",
+    "triangles": 6048,
+    "vertices": 3164,
+    "slots": [
+      "M_Wreath_lunar_veils"
+    ],
+    "bounds_cm": [
+      [
+        -327469.781,
+        219864.312,
+        -6893.7
+      ],
+      [
+        -208354.438,
+        334978.938,
+        37859.074
+      ]
+    ],
+    "shadows": false,
+    "nanite": false,
+    "channels": 1
+  }
+}

@@ -1,0 +1,2094 @@
+{
+  "M_Aged_gold": {
+    "type": "PBR",
+    "color": [
+      0.3277780980565422,
+      0.11953842798834562,
+      0.01764195448838408
+    ],
+    "roughness": 0.335,
+    "metallic": 0.67,
+    "uv": 1.31,
+    "coat": 0.12,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.08500000000000002,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Aged gold",
+    "emission": [
+      0.681,
+      0.257,
+      0.074
+    ],
+    "intensity": 0.0296
+  },
+  "M_Black_tile": {
+    "type": "PBR",
+    "color": [
+      0.01764195448838408,
+      0.025186859627361627,
+      0.025186859627361627
+    ],
+    "roughness": 0.316,
+    "metallic": 0.34,
+    "uv": 1.0,
+    "coat": 0.18,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Black tile"
+  },
+  "M_Blackened_brass": {
+    "type": "PBR",
+    "color": [
+      0.09084171118340768,
+      0.03954623527673283,
+      0.012983032342173012
+    ],
+    "roughness": 0.384,
+    "metallic": 0.56,
+    "uv": 0.49,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.134,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Blackened brass"
+  },
+  "M_Blued_copper": {
+    "type": "PBR",
+    "color": [
+      0.09084171118340768,
+      0.03954623527673283,
+      0.012983032342173012
+    ],
+    "roughness": 0.384,
+    "metallic": 0.56,
+    "uv": 0.49,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.134,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Blued copper",
+    "emission": [
+      0.091,
+      0.063,
+      0.054
+    ],
+    "intensity": 0.0276
+  },
+  "M_Bronze_gold": {
+    "type": "PBR",
+    "color": [
+      0.737910408772731,
+      0.39675523072562685,
+      0.06847816984440017
+    ],
+    "roughness": 0.302,
+    "metallic": 0.74,
+    "uv": 0.89,
+    "coat": 0.12,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.05199999999999999,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Bronze gold"
+  },
+  "M_C_Amber": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.2622506575296962,
+      0.01520851442291271
+    ],
+    "roughness": 0.251,
+    "metallic": 0.04,
+    "uv": 1.0,
+    "coat": 0.41,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      1.0,
+      0.32314320911295075,
+      0.03189603307301153
+    ],
+    "intensity": 1.671,
+    "label": "Amber",
+    "part": "Guardian"
+  },
+  "M_C_Charred_ridges": {
+    "type": "PBR",
+    "color": [
+      0.019382360956935723,
+      0.006512090792594474,
+      0.006048833022857054
+    ],
+    "roughness": 0.402,
+    "metallic": 0.235,
+    "uv": 1.144,
+    "coat": 0.177,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Charred ridges",
+    "part": "Guardian"
+  },
+  "M_C_Cinnabar_hide": {
+    "type": "PBR",
+    "color": [
+      0.20507873639031693,
+      0.006995410187265387,
+      0.0033465357638991604
+    ],
+    "roughness": 0.451,
+    "metallic": 0.116,
+    "uv": 1.997,
+    "coat": 0.086,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Cinnabar hide",
+    "part": "Guardian"
+  },
+  "M_C_Coral": {
+    "type": "PBR",
+    "color": [
+      0.14995978981060856,
+      0.006995410187265387,
+      0.009134058702220785
+    ],
+    "roughness": 0.31,
+    "metallic": 0.023,
+    "uv": 1.14,
+    "coat": 0.125,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.46,
+    "label": "Coral",
+    "part": "Guardian"
+  },
+  "M_C_Dentine": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.8713671191987972,
+      0.6938717612919899
+    ],
+    "roughness": 0.257,
+    "metallic": 0.037,
+    "uv": 0.939,
+    "coat": 0.182,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      1.0,
+      0.8148465722161012,
+      0.6307571363461467
+    ],
+    "intensity": 0.237,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": -0.016000000000000014,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.27,
+    "enamel": [
+      0.41254261348390375,
+      0.13843161503245185,
+      0.07818742180518633
+    ],
+    "label": "Dentine",
+    "part": "Guardian"
+  },
+  "M_C_Dragon_pupil": {
+    "type": "PBR",
+    "color": [
+      0.016807375752887384,
+      0.001821161901293025,
+      0.0003035269835488375
+    ],
+    "roughness": 0.115,
+    "metallic": 0.039,
+    "uv": 1.0,
+    "coat": 0.412,
+    "specular": 0.5,
+    "fog": 1.21,
+    "label": "Dragon pupil",
+    "part": "Guardian"
+  },
+  "M_C_Eye_flare": {
+    "type": "Unlit",
+    "emission": [
+      1.0,
+      0.9215818562772946,
+      0.6866853124353134
+    ],
+    "intensity": 12.0,
+    "fog": 1.21,
+    "label": "Eye flare",
+    "part": "Guardian"
+  },
+  "M_C_Garnet": {
+    "type": "PBR",
+    "color": [
+      0.47353149614800955,
+      0.021219010376003555,
+      0.01520851442291271
+    ],
+    "roughness": 0.208,
+    "metallic": 0.062,
+    "uv": 0.316,
+    "coat": 0.334,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.665387298282272,
+      0.01764195448838408,
+      0.006048833022857054
+    ],
+    "intensity": 0.149,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.46,
+    "label": "Garnet",
+    "part": "Guardian"
+  },
+  "M_C_Ginger_mane": {
+    "type": "PBR",
+    "color": [
+      0.665387298282272,
+      0.2961382707983211,
+      0.11697066775851084
+    ],
+    "roughness": 0.384,
+    "metallic": 0.107,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.8148465722161012,
+      0.2961382707983211,
+      0.08021982031446831
+    ],
+    "intensity": 0.207,
+    "label": "Ginger mane",
+    "part": "Guardian"
+  },
+  "M_C_Ice_white": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.9046611743911496,
+      0.8307698767746546
+    ],
+    "roughness": 0.383,
+    "metallic": 0.096,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.9473065367331999,
+      0.938685728457888,
+      1.0
+    ],
+    "intensity": 0.319,
+    "label": "Ice white",
+    "part": "Guardian"
+  },
+  "M_C_Incandescence": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.9301108583754237,
+      0.2874408377269175
+    ],
+    "roughness": 0.225,
+    "metallic": 0.01,
+    "uv": 1.0,
+    "coat": 0.23,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      1.0,
+      0.7529422167760779,
+      0.2622506575296962
+    ],
+    "intensity": 2.871,
+    "label": "Incandescence",
+    "part": "Guardian"
+  },
+  "M_C_Lacquered_bronze": {
+    "type": "PBR",
+    "color": [
+      0.3712376804741491,
+      0.11697066775851084,
+      0.023153366178110413
+    ],
+    "roughness": 0.336,
+    "metallic": 0.614,
+    "uv": 0.866,
+    "coat": 0.131,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.08600000000000002,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Lacquered bronze",
+    "part": "Guardian"
+  },
+  "M_C_Moisture": {
+    "type": "PBR",
+    "color": [
+      0.31854677812509186,
+      0.13286832155381795,
+      0.09084171118340768
+    ],
+    "roughness": 0.103,
+    "metallic": 0.614,
+    "uv": 1.0,
+    "coat": 0.497,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.9130986517934192,
+      0.45641102318040466,
+      0.1589608350608804
+    ],
+    "intensity": 0.128,
+    "label": "Moisture",
+    "part": "Guardian"
+  },
+  "M_C_Obsidian_scales": {
+    "type": "PBR",
+    "color": [
+      0.01599629336550963,
+      0.004776953480693729,
+      0.004391442037410293
+    ],
+    "roughness": 0.417,
+    "metallic": 0.228,
+    "uv": 1.878,
+    "coat": 0.059,
+    "specular": 0.244,
+    "fog": 1.21,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Obsidian scales",
+    "part": "Guardian"
+  },
+  "M_C_Old_ivory": {
+    "type": "PBR",
+    "color": [
+      0.8227857543962835,
+      0.6938717612919899,
+      0.5209955732043543
+    ],
+    "roughness": 0.377,
+    "metallic": 0.069,
+    "uv": 1.56,
+    "coat": 0.091,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.7912979403326302,
+      0.6866853124353134,
+      0.5457244613701866
+    ],
+    "intensity": 0.179,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": 0.10399999999999998,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.465,
+    "label": "Old ivory",
+    "part": "Guardian"
+  },
+  "M_C_Pharynx": {
+    "type": "PBR",
+    "color": [
+      0.0953074666309647,
+      0.003676507324047436,
+      0.007499032043226175
+    ],
+    "roughness": 0.335,
+    "metallic": 0.041,
+    "uv": 0.473,
+    "coat": 0.117,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.3277780980565422,
+      0.010960094006488244,
+      0.009134058702220785
+    ],
+    "intensity": 0.092,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.46,
+    "label": "Pharynx",
+    "part": "Guardian"
+  },
+  "M_C_Platinum_mane": {
+    "type": "PBR",
+    "color": [
+      0.7011018919329731,
+      0.6866853124353134,
+      0.6795424696330938
+    ],
+    "roughness": 0.51,
+    "metallic": 0.061,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.83879901174074,
+      0.8307698767746546,
+      0.9646862478944651
+    ],
+    "intensity": 0.199,
+    "label": "Platinum mane",
+    "part": "Guardian"
+  },
+  "M_C_Porcelain": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.8631572134541023,
+      0.7156935005064808
+    ],
+    "roughness": 0.231,
+    "metallic": 0.054,
+    "uv": 0.862,
+    "coat": 0.19,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      1.0,
+      0.9046611743911496,
+      0.7011018919329731
+    ],
+    "intensity": 0.259,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": -0.04200000000000001,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.314,
+    "label": "Porcelain",
+    "part": "Guardian"
+  },
+  "M_C_River_gold": {
+    "type": "PBR",
+    "color": [
+      0.8796223968878317,
+      0.47353149614800955,
+      0.12213877222960187
+    ],
+    "roughness": 0.283,
+    "metallic": 0.667,
+    "uv": 1.01,
+    "coat": 0.222,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.032999999999999974,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "River gold",
+    "part": "Guardian"
+  },
+  "M_C_Ruby_scales": {
+    "type": "PBR",
+    "color": [
+      0.3712376804741491,
+      0.014443843596092545,
+      0.006512090792594474
+    ],
+    "roughness": 0.465,
+    "metallic": 0.132,
+    "uv": 1.441,
+    "coat": 0.071,
+    "specular": 0.322,
+    "fog": 1.21,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Ruby scales",
+    "part": "Guardian"
+  },
+  "M_C_Silver_roots": {
+    "type": "PBR",
+    "color": [
+      0.2874408377269175,
+      0.2422811224655549,
+      0.25818285292159576
+    ],
+    "roughness": 0.43,
+    "metallic": 0.16,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.31398871337571754,
+      0.29177064981753587,
+      0.35640014414594356
+    ],
+    "intensity": 0.137,
+    "label": "Silver roots",
+    "part": "Guardian"
+  },
+  "M_C_Smoke_amber": {
+    "type": "PBR",
+    "color": [
+      0.27467731206038465,
+      0.04970656598412723,
+      0.006048833022857054
+    ],
+    "roughness": 0.313,
+    "metallic": 0.376,
+    "uv": 1.98,
+    "coat": 0.188,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.063,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Smoke amber",
+    "part": "Guardian"
+  },
+  "M_C_Throat": {
+    "type": "PBR",
+    "color": [
+      0.01764195448838408,
+      0.00121410793419535,
+      0.003676507324047436
+    ],
+    "roughness": 0.416,
+    "metallic": 0.006,
+    "uv": 0.81,
+    "coat": 0.061,
+    "specular": 0.5,
+    "fog": 1.21,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.46,
+    "label": "Throat",
+    "part": "Guardian"
+  },
+  "M_C_Tongue": {
+    "type": "PBR",
+    "color": [
+      0.3915724777497232,
+      0.008023192985384994,
+      0.009721217320237847
+    ],
+    "roughness": 0.206,
+    "metallic": 0.016,
+    "uv": 0.326,
+    "coat": 0.266,
+    "specular": 0.5,
+    "fog": 1.21,
+    "emission": [
+      0.47353149614800955,
+      0.009134058702220785,
+      0.005181516702338385
+    ],
+    "intensity": 0.119,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.269,
+    "label": "Tongue",
+    "part": "Guardian"
+  },
+  "M_C_Wine_scales": {
+    "type": "PBR",
+    "color": [
+      0.10461648409110419,
+      0.005181516702338385,
+      0.003676507324047436
+    ],
+    "roughness": 0.434,
+    "metallic": 0.156,
+    "uv": 1.644,
+    "coat": 0.041,
+    "specular": 0.276,
+    "fog": 1.21,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Wine scales",
+    "part": "Guardian"
+  },
+  "M_Carved_white_jade": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.8307698767746546,
+      0.48514994005607043
+    ],
+    "roughness": 0.528,
+    "metallic": 0.05,
+    "uv": 6.94,
+    "coat": 0.027,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_clay_plaster_diff_2k",
+    "weathered": true,
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": 0.255,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.843,
+    "label": "Carved white jade"
+  },
+  "M_Celadon": {
+    "type": "PBR",
+    "color": [
+      0.005181516702338385,
+      0.0822827071298148,
+      0.07036009569659589
+    ],
+    "roughness": 0.365,
+    "metallic": 0.18,
+    "uv": 1.0,
+    "coat": 0.16,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Celadon"
+  },
+  "M_Cinnabar": {
+    "type": "PBR",
+    "color": [
+      0.20507873639031693,
+      0.005181516702338385,
+      0.0027317428519395373
+    ],
+    "roughness": 0.436,
+    "metallic": 0.026,
+    "uv": 7.4,
+    "coat": 0.136,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": 0.381,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.025,
+    "label": "Cinnabar"
+  },
+  "M_Cloud_pale": {
+    "type": "PBR",
+    "color": [
+      0.9130986517934192,
+      0.6866853124353134,
+      0.39675523072562685
+    ],
+    "roughness": 0.58,
+    "metallic": 0.041,
+    "uv": 5.94,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_clay_plaster_diff_2k",
+    "weathered": true,
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": 0.30699999999999994,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.843,
+    "label": "Cloud pale"
+  },
+  "M_Crimson_lacquer": {
+    "type": "PBR",
+    "color": [
+      0.35640014414594356,
+      0.0024282158683907,
+      0.0015176349177441874
+    ],
+    "roughness": 0.322,
+    "metallic": 0.041,
+    "uv": 8.14,
+    "coat": 0.087,
+    "specular": 0.264,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": 0.267,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.056,
+    "label": "Crimson lacquer"
+  },
+  "M_Deep_jade": {
+    "type": "PBR",
+    "color": [
+      0.004391442037410293,
+      0.023153366178110413,
+      0.019382360956935723
+    ],
+    "roughness": 0.345,
+    "metallic": 0.17,
+    "uv": 1.0,
+    "coat": 0.16,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Deep jade"
+  },
+  "M_Dial_leaf": {
+    "type": "PBR",
+    "color": [
+      0.41254261348390375,
+      0.21586050011389923,
+      0.0382043715953465
+    ],
+    "roughness": 0.36,
+    "metallic": 0.63,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.98,
+      0.507,
+      0.155
+    ],
+    "intensity": 0.0731,
+    "label": "Dial leaf"
+  },
+  "M_Dusk_unseen_horizon": {
+    "type": "Sky",
+    "texture": "T_DuskBeyond",
+    "alpha": false,
+    "label": "Dusk unseen horizon"
+  },
+  "M_Eaves_black": {
+    "type": "PBR",
+    "color": [
+      0.01228648835691587,
+      0.007499032043226175,
+      0.005181516702338385
+    ],
+    "roughness": 0.415,
+    "metallic": 0.24,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Eaves black"
+  },
+  "M_Evening_brass": {
+    "type": "PBR",
+    "color": [
+      0.34670405635502954,
+      0.07421356838014963,
+      0.006048833022857054
+    ],
+    "roughness": 0.357,
+    "metallic": 0.432,
+    "uv": 1.423,
+    "coat": 0.187,
+    "specular": 0.5,
+    "fog": 2.188,
+    "emission": [
+      0.8549926081242337,
+      0.0822827071298148,
+      0.0024282158683907
+    ],
+    "intensity": 0.125,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Evening brass"
+  },
+  "M_Finial_stone": {
+    "type": "PBR",
+    "color": [
+      0.4286904966139066,
+      0.31854677812509186,
+      0.17144110073282257
+    ],
+    "roughness": 0.492,
+    "metallic": 0.163,
+    "uv": 0.429,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": 0.21899999999999997,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.843,
+    "label": "Finial stone"
+  },
+  "M_Green_tile": {
+    "type": "PBR",
+    "color": [
+      0.018500220128379697,
+      0.043735029256973465,
+      0.03560131487502034
+    ],
+    "roughness": 0.345,
+    "metallic": 0.32,
+    "uv": 1.0,
+    "coat": 0.12,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Green tile"
+  },
+  "M_Guiding_emerald": {
+    "type": "PBR",
+    "color": [
+      0.005181516702338385,
+      0.0822827071298148,
+      0.07036009569659589
+    ],
+    "roughness": 0.365,
+    "metallic": 0.18,
+    "uv": 1.0,
+    "coat": 0.16,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Guiding emerald",
+    "emission": [
+      0.078,
+      0.408,
+      0.359
+    ],
+    "intensity": 0.642
+  },
+  "M_Honey_gold": {
+    "type": "PBR",
+    "color": [
+      0.8631572134541023,
+      0.27467731206038465,
+      0.020288563056652397
+    ],
+    "roughness": 0.512,
+    "metallic": 0.468,
+    "uv": 0.75,
+    "coat": 0.123,
+    "specular": 0.5,
+    "fog": 2.523,
+    "emission": [
+      1.0,
+      0.17144110073282257,
+      0.005181516702338385
+    ],
+    "intensity": 0.359,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.262,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Honey gold"
+  },
+  "M_Iron_blue": {
+    "type": "PBR",
+    "color": [
+      0.009721217320237847,
+      0.01764195448838408,
+      0.023153366178110413
+    ],
+    "roughness": 0.39,
+    "metallic": 0.25,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Iron blue"
+  },
+  "M_Lake_jade": {
+    "type": "PBR",
+    "color": [
+      0.004391442037410293,
+      0.023153366178110413,
+      0.019382360956935723
+    ],
+    "roughness": 0.345,
+    "metallic": 0.17,
+    "uv": 1.0,
+    "coat": 0.16,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Lake jade",
+    "emission": [
+      0.034,
+      0.136,
+      0.119
+    ],
+    "intensity": 0.0573
+  },
+  "M_Late_sun": {
+    "type": "PBR",
+    "color": [
+      0.9301108583754237,
+      0.4286904966139066,
+      0.06847816984440017
+    ],
+    "roughness": 0.478,
+    "metallic": 0.275,
+    "uv": 0.719,
+    "coat": 0.053,
+    "specular": 0.5,
+    "fog": 2.188,
+    "emission": [
+      1.0,
+      0.3712376804741491,
+      0.03954623527673283
+    ],
+    "intensity": 0.546,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.22799999999999998,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Late sun"
+  },
+  "M_Leaf_gold": {
+    "type": "PBR",
+    "color": [
+      0.8631572134541023,
+      0.39675523072562685,
+      0.04091519690685319
+    ],
+    "roughness": 0.257,
+    "metallic": 0.69,
+    "uv": 1.0,
+    "coat": 0.23,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Leaf gold"
+  },
+  "M_Lunar_highlands": {
+    "type": "Moon",
+    "texture": "T_Moon_Luna_8k",
+    "label": "Lunar highlands"
+  },
+  "M_Misty_bronze": {
+    "type": "PBR",
+    "color": [
+      0.09084171118340768,
+      0.03688945040110003,
+      0.009134058702220785
+    ],
+    "roughness": 0.346,
+    "metallic": 0.68,
+    "uv": 0.93,
+    "coat": 0.09,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.09599999999999997,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Misty bronze"
+  },
+  "M_Old_gilt": {
+    "type": "PBR",
+    "color": [
+      0.3277780980565422,
+      0.11953842798834562,
+      0.01764195448838408
+    ],
+    "roughness": 0.335,
+    "metallic": 0.67,
+    "uv": 1.31,
+    "coat": 0.12,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.08500000000000002,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Old gilt"
+  },
+  "M_Oxidised_trim": {
+    "type": "PBR",
+    "color": [
+      0.16202937563911096,
+      0.0822827071298148,
+      0.03433980680868217
+    ],
+    "roughness": 0.371,
+    "metallic": 0.58,
+    "uv": 0.95,
+    "coat": 0.04,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.121,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Oxidised trim"
+  },
+  "M_Pavilion_of_amber_clouds": {
+    "type": "Sky",
+    "texture": "T_bank",
+    "alpha": true,
+    "label": "Pavilion of amber clouds"
+  },
+  "M_Rail_walnut": {
+    "type": "PBR",
+    "color": [
+      0.11953842798834562,
+      0.03560131487502034,
+      0.006995410187265387
+    ],
+    "roughness": 0.37,
+    "metallic": 0.24,
+    "uv": 1.43,
+    "coat": 0.23,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": 0.315,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.063,
+    "label": "Rail walnut"
+  },
+  "M_Rain_marble": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.9473065367331999,
+      0.8468732315098579
+    ],
+    "roughness": 0.105,
+    "metallic": 0.28,
+    "uv": 12.91,
+    "coat": 0.137,
+    "specular": 0.5,
+    "fog": 1.0,
+    "albedo": "T_RainStone_Albedo",
+    "orm": "T_RainStone_ORM",
+    "calcium": 0.467,
+    "normal": "T_RainStone_Normal",
+    "normal_strength": 0.593,
+    "label": "Rain marble"
+  },
+  "M_Red_gate": {
+    "type": "PBR",
+    "color": [
+      0.06301001765316767,
+      0.0009105809506465125,
+      0.0015176349177441874
+    ],
+    "roughness": 0.427,
+    "metallic": 0.034,
+    "uv": 5.4,
+    "coat": 0.013,
+    "specular": 0.12,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": 0.372,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.037,
+    "label": "Red gate"
+  },
+  "M_Redwood_shadow": {
+    "type": "PBR",
+    "color": [
+      0.03433980680868217,
+      0.003035269835488375,
+      0.0021246888848418626
+    ],
+    "roughness": 0.446,
+    "metallic": 0.0,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Redwood shadow"
+  },
+  "M_Roof_bells": {
+    "type": "PBR",
+    "color": [
+      0.38132601143253014,
+      0.2195261997292692,
+      0.048171824226889426
+    ],
+    "roughness": 0.325,
+    "metallic": 0.64,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Roof bells"
+  },
+  "M_Roof_gilt": {
+    "type": "PBR",
+    "color": [
+      0.41254261348390375,
+      0.21586050011389923,
+      0.0382043715953465
+    ],
+    "roughness": 0.36,
+    "metallic": 0.63,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.33245153634617935,
+      0.10946171077829932,
+      0.003676507324047436
+    ],
+    "intensity": 0.014,
+    "label": "Roof gilt"
+  },
+  "M_Rose_window": {
+    "type": "PBR",
+    "color": [
+      0.008568125618069307,
+      0.0015176349177441874,
+      0.0024282158683907
+    ],
+    "roughness": 0.44,
+    "metallic": 0.16,
+    "uv": 1.0,
+    "coat": 0.043,
+    "specular": 0.135,
+    "fog": 1.0,
+    "label": "Rose window"
+  },
+  "M_Scorched_cedar": {
+    "type": "PBR",
+    "color": [
+      0.11953842798834562,
+      0.016807375752887384,
+      0.0024282158683907
+    ],
+    "roughness": 0.458,
+    "metallic": 0.248,
+    "uv": 1.423,
+    "coat": 0.042,
+    "specular": 0.5,
+    "fog": 1.926,
+    "emission": [
+      0.19806931955994883,
+      0.020288563056652397,
+      0.001821161901293025
+    ],
+    "intensity": 0.092,
+    "pattern": "T_Salamander_D",
+    "pattern_gain": 2.39,
+    "pattern_bias": 0.195,
+    "normal": "T_Salamander_N",
+    "normal_strength": 0.646,
+    "label": "Scorched cedar"
+  },
+  "M_Screen_red": {
+    "type": "PBR",
+    "color": [
+      0.14412847085805777,
+      0.001821161901293025,
+      0.0009105809506465125
+    ],
+    "roughness": 0.46,
+    "metallic": 0.077,
+    "uv": 4.43,
+    "coat": 0.044,
+    "specular": 0.15,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": 0.405,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.037,
+    "label": "Screen red"
+  },
+  "M_Sea_unseen_horizon": {
+    "type": "Sky",
+    "texture": "T_TideBeyond",
+    "alpha": true,
+    "label": "Sea unseen horizon"
+  },
+  "M_Slab_edge": {
+    "type": "PBR",
+    "color": [
+      0.13563332965520566,
+      0.09084171118340768,
+      0.05780543019106722
+    ],
+    "roughness": 0.214,
+    "metallic": 0.21,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Slab edge"
+  },
+  "M_Smoked_pine": {
+    "type": "PBR",
+    "color": [
+      0.019382360956935723,
+      0.009721217320237847,
+      0.009134058702220785
+    ],
+    "roughness": 0.37,
+    "metallic": 0.04,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Smoked pine"
+  },
+  "M_Star_fire": {
+    "type": "PBR",
+    "color": [
+      0.09084171118340768,
+      0.03688945040110003,
+      0.009134058702220785
+    ],
+    "roughness": 0.346,
+    "metallic": 0.68,
+    "uv": 0.93,
+    "coat": 0.09,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.09599999999999997,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Star fire",
+    "emission": [
+      0.763,
+      0.361,
+      0.157
+    ],
+    "intensity": 0.024
+  },
+  "M_Sun_gold": {
+    "type": "PBR",
+    "color": [
+      0.4793201831008268,
+      0.2422811224655549,
+      0.07421356838014963
+    ],
+    "roughness": 0.266,
+    "metallic": 0.573,
+    "uv": 0.52,
+    "coat": 0.11,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.016000000000000014,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Sun gold",
+    "emission": [
+      0.891,
+      0.392,
+      0.099
+    ],
+    "intensity": 0.0447
+  },
+  "M_Sunlit_silk": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.8148465722161012,
+      0.3419144249086609
+    ],
+    "roughness": 0.481,
+    "metallic": 0.189,
+    "uv": 1.0,
+    "coat": 0.106,
+    "specular": 0.5,
+    "fog": 1.926,
+    "emission": [
+      1.0,
+      0.5520114015120001,
+      0.09305896284668747
+    ],
+    "intensity": 1.008,
+    "label": "Sunlit silk"
+  },
+  "M_Tower_silk": {
+    "type": "PBR",
+    "color": [
+      0.23074004852434912,
+      0.009134058702220785,
+      0.00121410793419535
+    ],
+    "roughness": 0.565,
+    "metallic": 0.014,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.8713671191987972,
+      0.2663556048028624,
+      0.043735029256973465
+    ],
+    "intensity": 0.012,
+    "label": "Tower silk"
+  },
+  "M_Upper_air": {
+    "type": "Sky",
+    "texture": "T_gold",
+    "alpha": false,
+    "label": "Upper air"
+  },
+  "M_Verdigris": {
+    "type": "PBR",
+    "color": [
+      0.005181516702338385,
+      0.0822827071298148,
+      0.07036009569659589
+    ],
+    "roughness": 0.365,
+    "metallic": 0.18,
+    "uv": 1.0,
+    "coat": 0.16,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Verdigris",
+    "emission": [
+      0.078,
+      0.408,
+      0.359
+    ],
+    "intensity": 0.1348
+  },
+  "M_Vermilion_rail": {
+    "type": "PBR",
+    "color": [
+      0.18116424424986022,
+      0.005181516702338385,
+      0.0024282158683907
+    ],
+    "roughness": 0.351,
+    "metallic": 0.077,
+    "uv": 1.0,
+    "coat": 0.082,
+    "specular": 0.229,
+    "fog": 1.0,
+    "label": "Vermilion rail"
+  },
+  "M_Wall_carving": {
+    "type": "PBR",
+    "color": [
+      0.3613067797835095,
+      0.23074004852434912,
+      0.11697066775851084
+    ],
+    "roughness": 0.72,
+    "metallic": 0.08,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 4.41,
+    "emission": [
+      0.737910408772731,
+      0.39675523072562685,
+      0.17144110073282257
+    ],
+    "intensity": 0.324,
+    "label": "Wall carving"
+  },
+  "M_Wall_stone": {
+    "type": "PBR",
+    "color": [
+      0.5775804404296505,
+      0.35640014414594356,
+      0.14702726649759498
+    ],
+    "roughness": 0.8,
+    "metallic": 0.0,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 4.41,
+    "emission": [
+      0.737910408772731,
+      0.4507857828382234,
+      0.19806931955994883
+    ],
+    "intensity": 0.49,
+    "label": "Wall stone"
+  },
+  "M_Waxed_silk": {
+    "type": "PBR",
+    "color": [
+      0.896,
+      0.305,
+      0.048
+    ],
+    "roughness": 0.68,
+    "metallic": 0.02,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.231,
+    "fog": 1.926,
+    "emission": [
+      1.0,
+      0.378,
+      0.056
+    ],
+    "intensity": 2.13,
+    "label": "Waxed silk"
+  },
+  "M_Wet_joint": {
+    "type": "PBR",
+    "color": [
+      0.027320891639074894,
+      0.010960094006488244,
+      0.006995410187265387
+    ],
+    "roughness": 0.385,
+    "metallic": 0.12,
+    "uv": 1.0,
+    "coat": 0.0,
+    "specular": 0.5,
+    "fog": 1.0,
+    "label": "Wet joint"
+  },
+  "M_Worn_gilt": {
+    "type": "PBR",
+    "color": [
+      0.4793201831008268,
+      0.2422811224655549,
+      0.07421356838014963
+    ],
+    "roughness": 0.266,
+    "metallic": 0.573,
+    "uv": 0.52,
+    "coat": 0.11,
+    "specular": 0.5,
+    "fog": 1.0,
+    "pattern": "T_marble_rock_02_diff_2k",
+    "pattern_gain": 0.7254901960784313,
+    "pattern_bias": 0.63,
+    "rough_tex": "T_marble_rock_02_rough_2k",
+    "rough_gain": 0.36,
+    "rough_bias": 0.016000000000000014,
+    "normal": "T_marble_rock_02_nor_gl_2k",
+    "normal_strength": 0.19,
+    "label": "Worn gilt"
+  },
+  "M_Wreath_lunar_veils": {
+    "type": "Sky",
+    "texture": "T_wreath",
+    "alpha": true,
+    "label": "Wreath | lunar veils"
+  },
+  "M_X_Body_ChasedMetal": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.139,
+    "specular": 1.0,
+    "fog": 1.0,
+    "normal": "T_XuanyiEtched_N",
+    "normal_strength": 0.697,
+    "detail": "T_XuanyiEtched_MR",
+    "fabric": false,
+    "label": "ChasedMetal",
+    "part": "Body",
+    "packed": true
+  },
+  "M_X_Body_HeronWeave": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.002,
+    "specular": 1.0,
+    "fog": 1.0,
+    "normal_strength": 0.819,
+    "normal": "T_XuanyiWeave_N",
+    "detail": "T_XuanyiWeave_MR",
+    "fabric": true,
+    "label": "HeronWeave",
+    "part": "Body",
+    "packed": true
+  },
+  "M_X_Body_Ice_jade": {
+    "type": "PBR",
+    "color": [
+      0.06124605423161761,
+      0.25015828472995344,
+      0.20863687014525575
+    ],
+    "roughness": 0.159,
+    "metallic": 0.16,
+    "uv": 0.28,
+    "coat": 0.493,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.01764195448838408,
+      0.0822827071298148,
+      0.06847816984440017
+    ],
+    "intensity": 0.324,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": -0.11400000000000002,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.167,
+    "label": "Ice jade",
+    "part": "Body"
+  },
+  "M_X_Body_Leather": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.063,
+    "specular": 1.0,
+    "fog": 1.0,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.41,
+    "label": "Leather",
+    "part": "Body",
+    "packed": true
+  },
+  "M_X_Body_Pigment": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.05,
+    "specular": 1.0,
+    "fog": 1.0,
+    "label": "Pigment",
+    "part": "Body",
+    "packed": true
+  },
+  "M_X_Body_RedPine": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.138,
+    "specular": 1.0,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": -0.055,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.078,
+    "label": "RedPine",
+    "part": "Body",
+    "packed": true
+  },
+  "M_X_Head_ChasedMetal": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.139,
+    "specular": 1.0,
+    "fog": 1.0,
+    "normal": "T_XuanyiEtched_N",
+    "normal_strength": 0.697,
+    "detail": "T_XuanyiEtched_MR",
+    "fabric": false,
+    "label": "ChasedMetal",
+    "part": "Head",
+    "packed": true
+  },
+  "M_X_Head_Cloud_white": {
+    "type": "PBR",
+    "color": [
+      0.8549926081242337,
+      0.7529422167760779,
+      0.6104955708078648
+    ],
+    "roughness": 0.267,
+    "metallic": 0.009,
+    "uv": 1.0,
+    "coat": 0.21,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.5520114015120001,
+      0.4232676699860717,
+      0.2831487404299921
+    ],
+    "intensity": 0.084,
+    "label": "Cloud white",
+    "part": "Head"
+  },
+  "M_X_Head_Complexion": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.01,
+    "specular": 1.0,
+    "fog": 1.0,
+    "label": "Complexion",
+    "part": "Head",
+    "packed": true,
+    "albedo": "T_XuanyiSkin_A",
+    "normal": "T_XuanyiSkin_N",
+    "rough_tex": "T_XuanyiSkin_R",
+    "normal_strength": 0.315,
+    "rough_gain": 0.329,
+    "rough_bias": -0.168
+  },
+  "M_X_Head_Eye_light": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      0.8713671191987972,
+      0.6172065624196511
+    ],
+    "roughness": 0.11,
+    "metallic": 0.02,
+    "uv": 1.0,
+    "coat": 0.28,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      1.0,
+      0.8713671191987972,
+      0.6795424696330938
+    ],
+    "intensity": 1.96,
+    "label": "Eye light",
+    "part": "Head"
+  },
+  "M_X_Head_HeronWeave": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.002,
+    "specular": 1.0,
+    "fog": 1.0,
+    "normal": "T_XuanyiWeave_N",
+    "normal_strength": 0.819,
+    "detail": "T_XuanyiWeave_MR",
+    "fabric": true,
+    "label": "HeronWeave",
+    "part": "Head",
+    "packed": true
+  },
+  "M_X_Head_Ice_jade": {
+    "type": "PBR",
+    "color": [
+      0.06124605423161761,
+      0.25015828472995344,
+      0.20863687014525575
+    ],
+    "roughness": 0.159,
+    "metallic": 0.16,
+    "uv": 0.28,
+    "coat": 0.493,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.01764195448838408,
+      0.0822827071298148,
+      0.06847816984440017
+    ],
+    "intensity": 0.324,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": -0.11400000000000002,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.167,
+    "label": "Ice jade",
+    "part": "Head"
+  },
+  "M_X_Head_Leather": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.063,
+    "specular": 1.0,
+    "fog": 1.0,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.41,
+    "label": "Leather",
+    "part": "Head",
+    "packed": true
+  },
+  "M_X_Head_Pigment": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.05,
+    "specular": 1.0,
+    "fog": 1.0,
+    "label": "Pigment",
+    "part": "Head",
+    "packed": true
+  },
+  "M_X_Head_Pollen": {
+    "type": "PBR",
+    "color": [
+      0.7011018919329731,
+      0.2874408377269175,
+      0.0382043715953465
+    ],
+    "roughness": 0.227,
+    "metallic": 0.111,
+    "uv": 1.0,
+    "coat": 0.25,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.3712376804741491,
+      0.09758734714186244,
+      0.006995410187265387
+    ],
+    "intensity": 0.273,
+    "label": "Pollen",
+    "part": "Head"
+  },
+  "M_X_Head_RedPine": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.138,
+    "specular": 1.0,
+    "fog": 1.0,
+    "pattern": "T_lacquered_cherry_wood_diff_2k",
+    "pattern_gain": 3.583333333333333,
+    "pattern_bias": 0.914,
+    "rough_tex": "T_lacquered_cherry_wood_rough_2k",
+    "rough_gain": 0.38,
+    "rough_bias": -0.055,
+    "normal": "T_lacquered_cherry_wood_nor_gl_2k",
+    "normal_strength": 0.078,
+    "label": "RedPine",
+    "part": "Head",
+    "packed": true
+  },
+  "M_X_Head_Wicker": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.101,
+    "specular": 1.0,
+    "fog": 1.0,
+    "albedo": "T_Straw_Diaper",
+    "label": "Wicker",
+    "part": "Head",
+    "packed": true
+  },
+  "M_X_Torso_ChasedMetal": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.139,
+    "specular": 1.0,
+    "fog": 1.0,
+    "normal": "T_XuanyiEtched_N",
+    "normal_strength": 0.697,
+    "detail": "T_XuanyiEtched_MR",
+    "fabric": false,
+    "label": "ChasedMetal",
+    "part": "Torso",
+    "packed": true
+  },
+  "M_X_Torso_HeronWeave": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.002,
+    "specular": 1.0,
+    "fog": 1.0,
+    "normal": "T_XuanyiWeave_N",
+    "normal_strength": 0.819,
+    "detail": "T_XuanyiWeave_MR",
+    "fabric": true,
+    "label": "HeronWeave",
+    "part": "Torso",
+    "packed": true
+  },
+  "M_X_Torso_Ice_jade": {
+    "type": "PBR",
+    "color": [
+      0.06124605423161761,
+      0.25015828472995344,
+      0.20863687014525575
+    ],
+    "roughness": 0.159,
+    "metallic": 0.16,
+    "uv": 0.28,
+    "coat": 0.493,
+    "specular": 0.5,
+    "fog": 1.0,
+    "emission": [
+      0.01764195448838408,
+      0.0822827071298148,
+      0.06847816984440017
+    ],
+    "intensity": 0.324,
+    "pattern": "T_clay_plaster_diff_2k",
+    "pattern_gain": 11.245283018867925,
+    "pattern_bias": -0.19199999999999995,
+    "rough_tex": "T_clay_plaster_rough_2k",
+    "rough_gain": 0.33,
+    "rough_bias": -0.11400000000000002,
+    "normal": "T_clay_plaster_nor_gl_2k",
+    "normal_strength": 0.167,
+    "label": "Ice jade",
+    "part": "Torso"
+  },
+  "M_X_Torso_Leather": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.063,
+    "specular": 1.0,
+    "fog": 1.0,
+    "pattern": "T_brown_leather_albedo_2k",
+    "pattern_gain": 13.076923076923077,
+    "pattern_bias": 0.49,
+    "normal": "T_brown_leather_nor_gl_2k",
+    "normal_strength": 0.41,
+    "label": "Leather",
+    "part": "Torso",
+    "packed": true
+  },
+  "M_X_Torso_Pigment": {
+    "type": "PBR",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 1.0,
+    "uv": 1.0,
+    "coat": 0.05,
+    "specular": 1.0,
+    "fog": 1.0,
+    "label": "Pigment",
+    "part": "Torso",
+    "packed": true
+  }
+}

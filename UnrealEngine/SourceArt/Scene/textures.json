@@ -1,0 +1,182 @@
+{
+  "T_DuskBeyond": {
+    "file": "T_DuskBeyond.png",
+    "kind": "Color",
+    "sky": true,
+    "label": "DuskBeyond"
+  },
+  "T_Moon_Luna_8k": {
+    "file": "T_Moon_Luna_8k.jpg",
+    "kind": "Color",
+    "sky": true,
+    "label": "Moon_Luna_8k.jpg"
+  },
+  "T_RainStone_Albedo": {
+    "file": "T_RainStone_Albedo.jpg",
+    "kind": "Color",
+    "sky": false,
+    "label": "RainStone_Albedo.jpg"
+  },
+  "T_RainStone_Normal": {
+    "file": "T_RainStone_Normal.png",
+    "kind": "Normal",
+    "sky": false,
+    "label": "RainStone_Normal.png"
+  },
+  "T_RainStone_ORM": {
+    "file": "T_RainStone_ORM.png",
+    "kind": "Mask",
+    "sky": false,
+    "label": "RainStone_ORM.png"
+  },
+  "T_Salamander_D": {
+    "file": "T_Salamander_D.jpg",
+    "kind": "Color",
+    "sky": false,
+    "label": "Salamander_D.jpg"
+  },
+  "T_Salamander_N": {
+    "file": "T_Salamander_N.jpg",
+    "kind": "Normal",
+    "sky": false,
+    "label": "Salamander_N.jpg"
+  },
+  "T_Straw_Diaper": {
+    "file": "T_Straw_Diaper.png",
+    "kind": "Color",
+    "sky": false,
+    "label": "Straw_Diaper.png"
+  },
+  "T_TideBeyond": {
+    "file": "T_TideBeyond.png",
+    "kind": "Color",
+    "sky": true,
+    "label": "TideBeyond"
+  },
+  "T_XuanyiEtched_MR": {
+    "file": "T_XuanyiEtched_MR.png",
+    "kind": "Mask",
+    "sky": false,
+    "label": "XuanyiEtched_MR"
+  },
+  "T_XuanyiEtched_N": {
+    "file": "T_XuanyiEtched_N.png",
+    "kind": "Normal",
+    "sky": false,
+    "label": "XuanyiEtched_N"
+  },
+  "T_XuanyiSkin_A": {
+    "file": "T_XuanyiSkin_A.png",
+    "kind": "Color",
+    "sky": false,
+    "label": "XuanyiSkin_A"
+  },
+  "T_XuanyiSkin_N": {
+    "file": "T_XuanyiSkin_N.png",
+    "kind": "Normal",
+    "sky": false,
+    "label": "XuanyiSkin_N"
+  },
+  "T_XuanyiSkin_R": {
+    "file": "T_XuanyiSkin_R.png",
+    "kind": "Mask",
+    "sky": false,
+    "label": "XuanyiSkin_R"
+  },
+  "T_XuanyiWeave_MR": {
+    "file": "T_XuanyiWeave_MR.png",
+    "kind": "Mask",
+    "sky": false,
+    "label": "XuanyiWeave_MR"
+  },
+  "T_XuanyiWeave_N": {
+    "file": "T_XuanyiWeave_N.png",
+    "kind": "Normal",
+    "sky": false,
+    "label": "XuanyiWeave_N"
+  },
+  "T_bank": {
+    "file": "T_bank.png",
+    "kind": "Color",
+    "sky": true,
+    "label": "bank.png"
+  },
+  "T_brown_leather_albedo_2k": {
+    "file": "T_brown_leather_albedo_2k.jpg",
+    "kind": "Color",
+    "sky": false,
+    "label": "brown_leather_albedo_2k.jpg"
+  },
+  "T_brown_leather_nor_gl_2k": {
+    "file": "T_brown_leather_nor_gl_2k.jpg",
+    "kind": "Normal",
+    "sky": false,
+    "label": "brown_leather_nor_gl_2k.jpg"
+  },
+  "T_clay_plaster_diff_2k": {
+    "file": "T_clay_plaster_diff_2k.jpg",
+    "kind": "Color",
+    "sky": false,
+    "label": "clay_plaster_diff_2k.jpg"
+  },
+  "T_clay_plaster_nor_gl_2k": {
+    "file": "T_clay_plaster_nor_gl_2k.jpg",
+    "kind": "Normal",
+    "sky": false,
+    "label": "clay_plaster_nor_gl_2k.jpg"
+  },
+  "T_clay_plaster_rough_2k": {
+    "file": "T_clay_plaster_rough_2k.jpg",
+    "kind": "Mask",
+    "sky": false,
+    "label": "clay_plaster_rough_2k.jpg"
+  },
+  "T_gold": {
+    "file": "T_gold.png",
+    "kind": "Color",
+    "sky": true,
+    "label": "gold.png"
+  },
+  "T_lacquered_cherry_wood_diff_2k": {
+    "file": "T_lacquered_cherry_wood_diff_2k.jpg",
+    "kind": "Color",
+    "sky": false,
+    "label": "lacquered_cherry_wood_diff_2k.jpg"
+  },
+  "T_lacquered_cherry_wood_nor_gl_2k": {
+    "file": "T_lacquered_cherry_wood_nor_gl_2k.jpg",
+    "kind": "Normal",
+    "sky": false,
+    "label": "lacquered_cherry_wood_nor_gl_2k.jpg"
+  },
+  "T_lacquered_cherry_wood_rough_2k": {
+    "file": "T_lacquered_cherry_wood_rough_2k.jpg",
+    "kind": "Mask",
+    "sky": false,
+    "label": "lacquered_cherry_wood_rough_2k.jpg"
+  },
+  "T_marble_rock_02_diff_2k": {
+    "file": "T_marble_rock_02_diff_2k.jpg",
+    "kind": "Color",
+    "sky": false,
+    "label": "marble_rock_02_diff_2k.jpg"
+  },
+  "T_marble_rock_02_nor_gl_2k": {
+    "file": "T_marble_rock_02_nor_gl_2k.jpg",
+    "kind": "Normal",
+    "sky": false,
+    "label": "marble_rock_02_nor_gl_2k.jpg"
+  },
+  "T_marble_rock_02_rough_2k": {
+    "file": "T_marble_rock_02_rough_2k.jpg",
+    "kind": "Mask",
+    "sky": false,
+    "label": "marble_rock_02_rough_2k.jpg"
+  },
+  "T_wreath": {
+    "file": "T_wreath.png",
+    "kind": "Color",
+    "sky": true,
+    "label": "wreath.png"
+  }
+}

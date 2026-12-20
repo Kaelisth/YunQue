@@ -1,0 +1,86 @@
+{
+  "SW_Step01": {
+    "file": "SW_Step01.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step02": {
+    "file": "SW_Step02.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step03": {
+    "file": "SW_Step03.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step04": {
+    "file": "SW_Step04.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step05": {
+    "file": "SW_Step05.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step06": {
+    "file": "SW_Step06.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step07": {
+    "file": "SW_Step07.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_Step08": {
+    "file": "SW_Step08.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 67776,
+    "loop": false
+  },
+  "SW_ThreeBells": {
+    "file": "SW_ThreeBells.wav",
+    "channels": 1,
+    "rate": 48000,
+    "frames": 524160,
+    "loop": false
+  },
+  "SW_Wash": {
+    "file": "SW_Wash.wav",
+    "channels": 1,
+    "rate": 48000,
+    "frames": 348000,
+    "loop": false
+  },
+  "SW_Chizun": {
+    "file": "SW_Chizun.wav",
+    "channels": 1,
+    "rate": 48000,
+    "frames": 391680,
+    "loop": false
+  },
+  "SW_Air": {
+    "file": "SW_Air.wav",
+    "channels": 2,
+    "rate": 48000,
+    "frames": 2736000,
+    "loop": true
+  }
+}

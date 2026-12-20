@@ -1,0 +1,43 @@
+云阙 · 踏云    YUNQUE    /    ABOVE THE CLOUDS
+UE 5.9    /    2.0.0
+
+画面参考    /    Visual reference
+Kimi K3.1 Pro 公开演示《天宫之战》与委托人提供的场景截图及范围标注
+https://www.kimi.ai/blog/kimi-k3-1-pro
+
+本工程参考截图中的中国神话建筑、构图与金色暮光。场景模型、玄衣客、双龙、角色动态、星盘、云海与交互系统为本项目制作。玄衣客使用定制网格和骨架。天空与云海使用分层的程序化光照贴图。包中没有原演示的视频、游戏工程、录音或商业云层资源包。
+
+月面    /    Moon
+Solar System Scope  ·  8K Moon
+https://www.solarsystemscope.com/textures/
+https://www.solarsystemscope.com/textures/download/8k_moon.jpg
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+月面原图以 T_Moon_Luna_8k.jpg 保存。场景中调整了球面映射、方向、色调与大气透射率。发布包含该月面的素材或工程时，请保留作者、原始来源、许可链接与上述更改说明。
+The lunar map is credited to Solar System Scope. The scene reorients the spherical mapping, tints the surface and varies atmospheric transmission. Retain this credit, source, license and change notice when sharing.
+
+表面纹理    /    Surface maps
+Poly Haven  ·  CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Clay Plaster  ·  Amal Kumar
+https://polyhaven.com/a/clay_plaster
+Brown Leather  ·  Rob Tuytel
+https://polyhaven.com/a/brown_leather
+Marble Rock 02  ·  Amal Kumar
+https://polyhaven.com/a/marble_rock_02
+Lacquered Cherry Wood  ·  Jenelle van Heerden / Rico Cilliers
+https://polyhaven.com/a/lacquered_cherry_wood
+
+以上原料使用 2K 版本，材质中调整了色彩、粗糙度、法线强度与物理比例。玄衣客皮肤、甲片蚀纹、织锦暗纹、雨后石面与龙鳞另行制作。
+The selected 2K maps are remapped in the materials for color, finish, normal strength and physical scale.
+
+声音    /    Sound
+《风过云阙》探索版    Wind and Bronze
+12 份 48 kHz、16 位 PCM 声音文件。57 秒双声道风声与拨弦循环，8 个湿石脚步变体，以及空间化铜铃、破云声与龙吟。采用程序合成，按行走、方位与飞行动作在运行时触发。
+Original synthesized ambience and sound effects. No external recordings.
+
+工具    /    Tools
+本源工程需要本机安装 Unreal Engine 5.9。包中不分发 Unreal Engine、编辑器二进制文件或 Epic 示例工程。
